@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Solutions Architect Associate study guide</title>
+<meta name="claude:search" content="A long-form study guide for the AWS Certified Solutions Architect – Associate (SAA-C03) exam. Readers search and jump through theory chapters, domain notes, service comparison cheat sheets, animated architecture diagrams (VPC across Availability Zones, load balancers, hybrid VPN and Direct Connect, CloudFront, database replication, disaster recovery) and a scored practice test with explanations, ticking chapters off as they study. Styled like a clean field manual with a sticky table of contents, in white, emerald and pink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact study manual; an expert tutor's notes, not marketing.
+   IDEA: a medicine-box style field manual — boxed sections, dosage-like "exam signals".
+   PICTURE: a working reference architecture (2 AZs, ALB, ASG, Multi-AZ RDS) drawn large in the hero.
+   COLOUR and TYPE: white, emerald #00a86b block, pale pink #ffd6e0 block, black; night #04140d. Schibsted Grotesk.
+   LAYOUT: hero cut into two rectangles; sticky TOC rail on wide screens, link row on narrow; long text column. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#e8f3ee);--mut:light-dark(#4a4f4c,#9fb8ad);--em:light-dark(#00a86b,#19c486);--emd:light-dark(#007a4e,#5fe0ae);--pk:light-dark(#ffd6e0,#3a1d26);--pki:light-dark(#5a1022,#ffd6e0);--line:light-dark(#e3e6e4,#16362a);--card:light-dark(#f6f8f7,#082319);--code:light-dark(#eef3f0,#0b2a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.12;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:800;margin-top:1.6em}h3{font-size:21px;font-weight:700;margin-top:1.5em}h4{font-size:17px;margin-top:1.2em}
+a{color:var(--emd)}code{font:14px/1.4 ui-monospace,Menlo,monospace;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0 20px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;background:var(--card)}
+pre,.scroll{overflow-x:auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+mark{background:#ffe066;color:#000;border-radius:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;padding:10px max(16px,3vw,calc((100% - 1360px)/2 + 3vw))}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);white-space:nowrap}.brand span{color:var(--em)}
+.sbox{flex:1;max-width:460px;margin-inline-start:auto;position:relative}
+.sbox input{width:100%;font:inherit;font-size:16px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.sbox input:focus{outline:2px solid var(--em);outline-offset:1px}
+#sres{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgb(0 0 0/.15);max-height:60vh;overflow:auto;display:none}
+#sres a{display:block;padding:10px 14px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}#sres a:hover,#sres a:focus{background:var(--card)}#sres small{display:block;color:var(--mut);font-size:13px}
+@media(max-width:600px){.brand b{display:none}}
+</style>
+<header class="top">
+  <a class="brand" href="#intro"><span>SAA</span>-C03 <b>study guide</b></a>
+  <div class="sbox"><input id="q" type="search" placeholder="Search: Multi-AZ, SQS FIFO, Gateway endpoint…" aria-label="Search the study guide" autocomplete="off"><div id="sres" role="listbox"></div></div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-bottom:1px solid var(--line)}
+.hero .l{background:var(--em);color:#04140d;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.hero .r{background:var(--pk);padding:clamp(18px,3vw,40px);display:flex;align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;margin-bottom:.4em}
+.hero p{font-size:17px;max-width:34em;margin:0 0 1em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:22px;background:#04140d;border:2px solid #04140d}
+.facts div{background:var(--em);padding:10px 12px}.facts b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.1}.facts span{font-size:13px}
+.arch{width:100%;height:auto;display:block}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+@media(max-width:480px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="hero" id="intro">
+  <div class="l">
+    <h1>AWS Certified Solutions Architect – Associate</h1>
+    <p>Everything the SAA-C03 exam asks you to design: secure, resilient, high-performing and cost-optimized architectures. Theory first, then the four exam domains, cheat sheets, and a scored practice test.</p>
+    <div class="facts">
+      <div><b>65</b><span>questions (50 scored, 15 unscored)</span></div>
+      <div><b>130</b><span>minutes</span></div>
+      <div><b>720</b><span>passing score, of 100–1,000</span></div>
+      <div><b>4</b><span>domains, no penalty for guessing</span></div>
+    </div>
+  </div>
+  <div class="r">
+    <svg class="arch" viewBox="0 0 560 400" role="img" aria-label="Reference architecture: Route 53 and CloudFront in front of an Application Load Balancer spanning two Availability Zones, an Auto Scaling group of EC2 instances in private subnets, and a Multi-AZ RDS primary with standby">
+      <defs><filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".18"/></filter></defs>
+      <g font-family="Schibsted Grotesk,sans-serif" font-size="13" fill="#04140d">
+        <rect x="8" y="8" width="544" height="384" rx="14" fill="none" stroke="#5a1022" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="22" y="30" font-weight="800" fill="#5a1022">Region</text>
+        <rect x="200" y="20" width="160" height="34" rx="8" fill="#fff" filter="url(#sh)"/><text x="280" y="42" text-anchor="middle" font-weight="700">Route 53 → CloudFront</text>
+        <line x1="280" y1="54" x2="280" y2="80" stroke="#04140d" stroke-width="2"/>
+        <rect x="24" y="76" width="512" height="300" rx="12" fill="#fff" fill-opacity=".55" stroke="#04140d" stroke-width="1.5"/>
+        <text x="38" y="98" font-weight="800">VPC 10.0.0.0/16</text>
+        <rect x="190" y="84" width="180" height="34" rx="8" fill="#00a86b" filter="url(#sh)"/><text x="280" y="106" text-anchor="middle" font-weight="800" fill="#fff">Application Load Balancer</text>
+        <g id="az">
+          <rect x="40" y="130" width="230" height="234" rx="10" fill="#fff" stroke="#04140d" stroke-dasharray="4 4"/>
+          <rect x="52" y="160" width="206" height="38" rx="6" fill="#ffd6e0"/><text x="64" y="184">Public subnet · NAT GW</text>
+          <rect x="52" y="210" width="206" height="66" rx="6" fill="#e6f7ef"/><text x="64" y="228">Private app subnet</text>
+          <rect x="66" y="238" width="48" height="28" rx="5" fill="#04140d"/><rect x="124" y="238" width="48" height="28" rx="5" fill="#04140d"/>
+          <text x="90" y="257" text-anchor="middle" fill="#fff" font-size="11">EC2</text><text x="148" y="257" text-anchor="middle" fill="#fff" font-size="11">EC2</text>
+          <rect x="52" y="288" width="206" height="64" rx="6" fill="#e6f7ef"/><text x="64" y="306">Private data subnet</text>
+        </g>
+        <g transform="translate(250 0)">
+          <rect x="40" y="130" width="230" height="234" rx="10" fill="#fff" stroke="#04140d" stroke-dasharray="4 4"/>
+          <rect x="52" y="160" width="206" height="38" rx="6" fill="#ffd6e0"/><text x="64" y="184">Public subnet · NAT GW</text>
+          <rect x="52" y="210" width="206" height="66" rx="6" fill="#e6f7ef"/><text x="64" y="228">Private app subnet</text>
+          <rect x="66" y="238" width="48" height="28" rx="5" fill="#04140d"/><rect x="124" y="238" width="48" height="28" rx="5" fill="#04140d"/>
+          <text x="90" y="257" text-anchor="middle" fill="#fff" font-size="11">EC2</text><text x="148" y="257" text-anchor="middle" fill="#fff" font-size="11">EC2</text>
+          <rect x="52" y="288" width="206" height="64" rx="6" fill="#e6f7ef"/><text x="64" y="306">Private data subnet</text>
+        </g>
+        <text x="54" y="150" font-weight="700">AZ a</text><text x="304" y="150" font-weight="700">AZ b</text>
+        <rect x="66" y="316" width="110" height="28" rx="5" fill="#00a86b"/><text x="121" y="335" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">RDS primary</text>
+        <rect x="316" y="316" width="110" height="28" rx="5" fill="#fff" stroke="#00a86b" stroke-width="2"/><text x="371" y="335" text-anchor="middle" font-weight="700" font-size="12">RDS standby</text>
+        <path d="M176 330 H316" stroke="#00a86b" stroke-width="2" stroke-dasharray="5 4"/><text x="246" y="324" text-anchor="middle" font-size="11">sync replication</text>
+        <path d="M230 118 L120 236 M330 118 L400 236" stroke="#04140d" stroke-width="1.5" fill="none"/>
+        <rect x="128" y="276" width="300" height="0"/>
+        <text x="410" y="230" font-size="11" fill="#5a1022" font-weight="700">Auto Scaling group</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(28px,3.5vw,56px);max-width:1360px;margin:0 auto;padding:0 max(16px,3vw)}
+nav.toc{position:sticky;top:66px;align-self:start;max-height:calc(100vh - 66px);overflow-y:auto;overscroll-behavior:contain;padding:24px 10px 32px 0;font-size:14.5px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}nav.toc::-webkit-scrollbar{width:6px}nav.toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+nav.toc ol{list-style:none;margin:0;padding:0}nav.toc ol ol{padding-left:12px;border-left:2px solid var(--line);margin:4px 0 8px 4px}
+nav.toc a{display:flex;gap:6px;align-items:center;padding:4px 6px;text-decoration:none;color:var(--ink);border-radius:6px}nav.toc a:hover{background:var(--card)}nav.toc a.on{background:var(--pk);color:var(--pki);font-weight:700}
+nav.toc .ok::after{content:"✓";color:var(--em);font-weight:800;margin-left:auto}
+nav.toc .grp{font-weight:800;margin-top:12px;display:block;color:var(--mut);font-size:13px}
+.prog{font-size:13px;color:var(--mut);margin-bottom:10px}.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--em);width:0}
+main{padding:12px 0 80px;max-width:1000px;width:100%}
+main p,main li{max-width:76ch}
+section.ch{border-bottom:1px solid var(--line);padding-bottom:12px}
+.hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.hd a.anc{opacity:.35;text-decoration:none;font-weight:400}.hd a.anc:hover{opacity:1}
+.done{margin-left:auto;font:inherit;font-size:14px;display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--mut);min-height:44px}
+.done input{width:20px;height:20px;accent-color:var(--em)}
+.tip{background:var(--pk);color:var(--pki);border-radius:10px;padding:14px 16px;margin:16px 0}.tip b:first-child{display:block;margin-bottom:2px}
+.key{background:var(--card);border-left:4px solid var(--em);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+.mrow{display:none}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}nav.toc{display:none}.mrow{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,16px);border-bottom:1px solid var(--line)}.mrow a{flex:none;padding:8px 12px;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--ink);font-size:14px}}
+</style>
+<div class="mrow scroll" id="mrow"></div>
+<div class="wrap">
+<nav class="toc" id="toc" aria-label="Table of contents"><div class="prog"><span id="ptxt">0 of 0 sections done</span><div class="bar"><i id="pbar"></i></div></div><ol id="tocl"></ol></nav>
+<main id="main">
+<style>
+figure.fg{margin:22px 0;border:1.5px solid var(--line);border-radius:12px;padding:14px 14px 4px;background:var(--card)}
+.fg .scroll>svg{min-width:660px}
+.fg figcaption{font-size:15px;padding:8px 2px}.fg figcaption>b:first-child{display:block;font-size:16px;margin-bottom:2px}
+.fg figcaption ol{margin:6px 0 4px;padding-left:22px}.fg figcaption li{margin:2px 0}
+.dg{width:100%;height:auto;display:block;font:13px "Schibsted Grotesk",system-ui,sans-serif}
+.dg text{fill:var(--ink)}.dg text.b{font-weight:700}.dg text.m{fill:var(--mut);font-size:11.5px}
+.dg text.k{fill:#04140d}.dg text.inv{fill:var(--bg)}.dg text.c{text-anchor:middle}
+.dg .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.dg .gh{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:5 4}
+.dg .reg{fill:none;stroke:var(--pki);stroke-width:2;stroke-dasharray:8 5}.dg .az{fill:none;stroke:var(--mut);stroke-width:1.3;stroke-dasharray:4 4}
+.dg .pub{fill:var(--pk)}.dg .prv{fill:color-mix(in srgb,var(--em) 13%,var(--bg));stroke:var(--em);stroke-width:1.5}
+.dg .svc{fill:var(--em)}.dg .ink{fill:var(--ink)}.dg .lbg{fill:var(--card)}
+.dg .ln{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#ar)}.dg .bi{marker-start:url(#ar)}
+.dg .fl{stroke:var(--em);stroke-width:2.6;fill:none;stroke-dasharray:8 6;marker-end:url(#arg);animation:fl 1.1s linear infinite}
+.dg .alt{stroke:#c03a5a;stroke-width:1.9;fill:none;stroke-dasharray:5 4;marker-end:url(#arp)}
+.dg .dx{stroke:var(--ink);stroke-width:4;fill:none;marker-end:url(#ard)}
+@keyframes fl{to{stroke-dashoffset:-28}}
+.dgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0}.dgl a{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:700}.dgl a span{display:block;font-weight:400;color:var(--mut);font-size:14px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--em)"/></marker>
+<marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:#c03a5a"/></marker>
+<marker id="ard" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+</defs></svg>
+
+<section class="ch" id="exam" data-g="Start here">
+<div class="hd"><h2>The exam at a glance</h2></div>
+<p>SAA-C03 checks whether you can pick the right AWS design for a stated requirement, using the AWS Well-Architected Framework. Almost every question is a short scenario followed by four options (multiple choice) or five-plus options where you pick two or three (multiple response). Usually two options are clearly wrong, and the real choice is between two that both work, one of which fits a constraint better: cheapest, least operational overhead, most available, or most secure.</p>
+<table class="stack"><thead><tr><th>Domain</th><th>Weight</th><th>Task statements</th></tr></thead><tbody>
+<tr><td><a href="#d1">1. Design Secure Architectures</a></td><td>30%</td><td>Secure access to resources · secure workloads and applications · data security controls</td></tr>
+<tr><td><a href="#d2">2. Design Resilient Architectures</a></td><td>26%</td><td>Scalable, loosely coupled architectures · highly available and fault-tolerant architectures</td></tr>
+<tr><td><a href="#d3">3. Design High-Performing Architectures</a></td><td>24%</td><td>Storage · compute · database · network · data ingestion and transformation</td></tr>
+<tr><td><a href="#d4">4. Design Cost-Optimized Architectures</a></td><td>20%</td><td>Cost-optimized storage · compute · database · network</td></tr>
+</tbody></table>
+<div class="tip"><b>How to read a question</b>Find the one deciding phrase first: "least operational overhead" means managed or serverless; "most cost-effective" means the cheapest option that still meets every requirement; "near real-time" means Kinesis rather than batch; "without code changes" rules out refactoring. Then remove the options that break any stated requirement.</div>
+<h3>Well-Architected Framework: six pillars</h3>
+<table class="stack"><thead><tr><th>Pillar</th><th>What the exam looks for</th></tr></thead><tbody>
+<tr><td>Operational excellence</td><td>Infrastructure as code (CloudFormation), small reversible changes, observability with CloudWatch</td></tr>
+<tr><td>Security</td><td>Least privilege, identity at every layer, encryption at rest and in transit, traceability (CloudTrail)</td></tr>
+<tr><td>Reliability</td><td>Multi-AZ, automatic recovery, scaling horizontally, testing recovery</td></tr>
+<tr><td>Performance efficiency</td><td>Right resource type, serverless, caching, global reach with edge services</td></tr>
+<tr><td>Cost optimization</td><td>Pay only for what you use, right-sizing, purchase options, storage tiers</td></tr>
+<tr><td>Sustainability</td><td>Maximize utilization, managed services, efficient instance types like Graviton</td></tr>
+</tbody></table>
+</section>
+
+<section class="ch" id="c-global" data-g="Part I · Theory">
+<div class="hd"><h2>1. Global infrastructure</h2></div>
+<p><b>Regions</b> are separate geographic areas; pick one by compliance and data residency first, then latency to users, then service availability and price. Each Region has at least three <b>Availability Zones</b> (AZs): one or more data centers with independent power and networking, linked by low-latency links. <b>Edge locations</b> serve CloudFront, Route 53 and Global Accelerator. <b>Local Zones</b> put compute near a metro area for single-digit-millisecond latency; <b>Wavelength</b> does the same inside 5G carrier networks; <b>Outposts</b> put AWS racks in your own data center.</p>
+<figure class="fg" id="fig-global"><div class="scroll"><svg class="dg" viewBox="0 0 800 250" role="img" aria-label="A Region contains three Availability Zones, each made of separate data centers; edge locations, Local Zones and Outposts sit outside the Region">
+<rect class="reg" x="10" y="14" width="560" height="222" rx="14"/>
+<text x="26" y="38" class="b">Region (e.g. us-east-1) · isolated from other Regions</text>
+<g id="azg"><rect class="az" x="30" y="56" width="160" height="150" rx="10"/><rect class="box" x="44" y="92" width="60" height="44" rx="6"/><rect class="box" x="116" y="92" width="60" height="44" rx="6"/><text x="74" y="119" class="c b">DC</text><text x="146" y="119" class="c b">DC</text><text x="44" y="164" class="m">independent power,</text><text x="44" y="180" class="m">cooling and network</text></g>
+<g transform="translate(180 0)"><rect class="az" x="30" y="56" width="160" height="150" rx="10"/><rect class="box" x="44" y="92" width="60" height="44" rx="6"/><rect class="box" x="116" y="92" width="60" height="44" rx="6"/><text x="74" y="119" class="c b">DC</text><text x="146" y="119" class="c b">DC</text><text x="44" y="164" class="m">independent power,</text><text x="44" y="180" class="m">cooling and network</text></g><g transform="translate(360 0)"><rect class="az" x="30" y="56" width="160" height="150" rx="10"/><rect class="box" x="44" y="92" width="60" height="44" rx="6"/><rect class="box" x="116" y="92" width="60" height="44" rx="6"/><text x="74" y="119" class="c b">DC</text><text x="146" y="119" class="c b">DC</text><text x="44" y="164" class="m">independent power,</text><text x="44" y="180" class="m">cooling and network</text></g>
+<text x="42" y="78" class="b">Availability Zone a</text><text x="222" y="78" class="b">Availability Zone b</text><text x="402" y="78" class="b">Availability Zone c</text>
+<path class="ln bi" d="M192 114 H208"/><path class="ln bi" d="M372 114 H388"/>
+<text x="26" y="226" class="m">AZs are linked by low-latency private fiber. Use at least two for high availability.</text>
+<rect class="box" x="590" y="14" width="200" height="100" rx="10"/><text x="604" y="36" class="b">Edge locations</text>
+<circle class="svc" cx="612" cy="56" r="6"/><circle class="svc" cx="640" cy="56" r="6"/><circle class="svc" cx="668" cy="56" r="6"/><circle class="svc" cx="696" cy="56" r="6"/><circle class="svc" cx="724" cy="56" r="6"/><circle class="svc" cx="752" cy="56" r="6"/>
+<text x="604" y="84" class="m">serve CloudFront, Route 53,</text><text x="604" y="100" class="m">Global Accelerator and WAF</text>
+<rect class="box" x="590" y="124" width="200" height="52" rx="10"/><text x="604" y="146" class="b">Local Zone</text><text x="604" y="164" class="m">compute near a metro area</text>
+<rect class="pub" x="590" y="184" width="200" height="52" rx="10"/><text x="604" y="206" class="b">Outposts</text><text x="604" y="224" class="m">AWS racks in your data center</text>
+</svg></div><figcaption><b>How AWS is laid out</b>A Region is a cluster of at least three AZs. An AZ failure (fire, power, flood) shouldn't take down the others, which is why "highly available" answers always span two or more AZs. Edge locations live outside Regions and are where CloudFront caches content and where Route 53 answers DNS.</figcaption></figure>
+<div class="key"><b>Rule of thumb:</b> "highly available" means at least two AZs. "Disaster recovery" or "survive a Region outage" means a second Region.</div>
+<p>The <b>shared responsibility model</b> splits the work: AWS secures the cloud itself (hardware, facilities, the hypervisor, managed service software). You secure what you put in it: data, IAM, OS patching on EC2, security groups, encryption choices. The more managed the service, the more of that line AWS owns (RDS patches the database engine; Lambda manages the runtime).</p>
+</section>
+
+<section class="ch" id="c-iam" data-g="Part I · Theory">
+<div class="hd"><h2>2. IAM and identity</h2></div>
+<p><b>Users</b> are long-lived identities with credentials; <b>groups</b> collect users for shared policies; <b>roles</b> hand out temporary credentials through AWS STS and are the right answer whenever an AWS service, an application, another account or a federated user needs access. Never put access keys on an EC2 instance: attach an <b>instance profile</b> (a role).</p>
+<h3>Policy evaluation</h3>
+<p>Everything is denied by default. An explicit <code>Allow</code> grants access, and an explicit <code>Deny</code> anywhere always wins. The effective permissions are the intersection of every policy layer that applies:</p>
+<ul>
+<li><b>Identity-based policies</b> attach to users, groups and roles.</li>
+<li><b>Resource-based policies</b> attach to a resource (S3 bucket policy, SQS queue policy, KMS key policy) and can grant access to other accounts directly.</li>
+<li><b>Permissions boundaries</b> cap what an identity's policies can grant, which is useful when you delegate role creation to developers.</li>
+<li><b>Service control policies (SCPs)</b> in AWS Organizations cap what accounts can do, including their root user. They grant nothing by themselves.</li>
+<li><b>Session policies</b> narrow a single assumed-role session.</li>
+</ul>
+<h3>Multi-account and federation</h3>
+<p><b>AWS Organizations</b> groups accounts into organizational units (OUs), gives consolidated billing and volume discounts, and applies SCPs. <b>AWS Control Tower</b> sets up a governed landing zone with guardrails on top of Organizations. <b>IAM Identity Center</b> (formerly AWS SSO) gives workforce users single sign-on to many accounts from a corporate directory (Active Directory, Okta, Entra ID through SAML 2.0). <b>Cognito</b> is for application end users: user pools handle sign-up and sign-in, identity pools exchange tokens for temporary AWS credentials. Cross-account access uses a role in the target account whose trust policy names the source account; add an <b>external ID</b> when a third party assumes it.</p>
+<div class="tip"><b>Root user</b>Turn on MFA, delete root access keys, and use root only for the few tasks that need it (changing the support plan, closing the account).</div>
+</section>
+
+<section class="ch" id="c-vpc" data-g="Part I · Theory">
+<div class="hd"><h2>3. VPC networking</h2></div>
+<p>A VPC is a private network in one Region with an IPv4 CIDR block between /16 and /28. Subnets live in exactly one AZ. AWS reserves five addresses in every subnet (the first four and the last), so a /24 has 251 usable addresses. A subnet is <b>public</b> if its route table sends <code>0.0.0.0/0</code> to an <b>internet gateway</b>; otherwise it is private.</p>
+<figure class="fg" id="fig-vpc"><div class="scroll"><svg class="dg" viewBox="0 0 800 470" role="img" aria-label="Three-tier VPC across two Availability Zones: internet gateway, ALB in public subnets, NAT gateway per AZ, Auto Scaling group of EC2 in private app subnets, RDS primary and standby in private data subnets">
+<rect class="box" x="345" y="8" width="110" height="32" rx="16"/><text x="400" y="29" class="c b">Internet</text>
+<rect class="prv" x="20" y="86" width="760" height="372" rx="14"/>
+<text x="34" y="110" class="b">VPC 10.0.0.0/16</text>
+<rect class="az" x="40" y="122" width="340" height="320" rx="10" style="fill:var(--bg)"/><rect class="az" x="420" y="122" width="340" height="320" rx="10" style="fill:var(--bg)"/>
+<text x="52" y="142" class="b">Availability Zone a</text><text x="432" y="142" class="b">Availability Zone b</text>
+<rect class="pub" x="55" y="150" width="310" height="90" rx="8"/><rect class="pub" x="435" y="150" width="310" height="90" rx="8"/>
+<text x="67" y="169" class="b">Public subnet 10.0.1.0/24</text><text x="67" y="186" class="m">0.0.0.0/0 → IGW</text>
+<text x="447" y="169" class="b">Public subnet 10.0.2.0/24</text><text x="447" y="186" class="m">0.0.0.0/0 → IGW</text>
+<rect class="ink" x="255" y="156" width="100" height="30" rx="6"/><text x="305" y="176" class="c inv b">NAT gateway</text>
+<rect class="ink" x="635" y="156" width="100" height="30" rx="6"/><text x="685" y="176" class="c inv b">NAT gateway</text>
+<rect class="box" x="55" y="252" width="310" height="90" rx="8"/><rect class="box" x="435" y="252" width="310" height="90" rx="8"/>
+<text x="67" y="269" class="b">Private app subnet 10.0.11.0/24</text><text x="67" y="285" class="m">0.0.0.0/0 → NAT gateway in same AZ</text>
+<text x="447" y="269" class="b">Private app subnet 10.0.12.0/24</text><text x="447" y="285" class="m">0.0.0.0/0 → NAT gateway in same AZ</text>
+<path class="alt" d="M280 312 H335 V189"/><path class="alt" d="M660 312 H715 V189"/>
+<path class="alt" d="M305 156 V94 H333"/><path class="alt" d="M685 156 V94 H467"/>
+<rect class="svc" x="70" y="198" width="660" height="30" rx="8"/><text x="400" y="218" class="c k b">Application Load Balancer · one node in each AZ</text>
+<rect class="gh" x="75" y="291" width="650" height="44" rx="8" style="stroke:var(--pki)"/>
+<rect class="lbg" x="340" y="302" width="120" height="20" rx="4"/><text x="400" y="317" class="c b" style="fill:var(--pki)">Auto Scaling group</text>
+<rect class="ink" x="90" y="297" width="80" height="32" rx="5"/><rect class="ink" x="200" y="297" width="80" height="32" rx="5"/><rect class="ink" x="470" y="297" width="80" height="32" rx="5"/><rect class="ink" x="580" y="297" width="80" height="32" rx="5"/>
+<text x="130" y="318" class="c inv b">EC2</text><text x="240" y="318" class="c inv b">EC2</text><text x="510" y="318" class="c inv b">EC2</text><text x="620" y="318" class="c inv b">EC2</text>
+<rect class="box" x="55" y="354" width="310" height="80" rx="8"/><rect class="box" x="435" y="354" width="310" height="80" rx="8"/>
+<text x="67" y="372" class="b">Private data subnet 10.0.21.0/24</text><text x="447" y="372" class="b">Private data subnet 10.0.22.0/24</text>
+<rect class="svc" x="90" y="384" width="130" height="32" rx="6"/><text x="155" y="405" class="c k b">RDS primary</text>
+<rect class="box" x="470" y="384" width="130" height="32" rx="6" style="stroke:var(--em);stroke-width:2"/><text x="535" y="405" class="c b">RDS standby</text>
+<path class="ln bi" d="M222 404 H468"/><rect class="lbg" x="292" y="382" width="110" height="16" rx="3"/><text x="347" y="394" class="c m">sync replication</text>
+<path class="ln" d="M130 329 L150 382"/>
+<rect class="svc" x="335" y="72" width="130" height="28" rx="6"/><text x="400" y="91" class="c k b">Internet gateway</text>
+<path class="fl" d="M400 40 V70"/><path class="fl" d="M400 100 V196"/>
+<path class="fl" d="M200 228 L134 295"/><path class="fl" d="M260 228 L244 295"/><path class="fl" d="M540 228 L514 295"/><path class="fl" d="M600 228 L616 295"/>
+<g><circle class="ink" cx="416" cy="56" r="9"/><text x="416" y="60" class="c inv b">1</text><circle class="ink" cx="416" cy="150" r="9"/><text x="416" y="154" class="c inv b">2</text><circle class="ink" cx="150" cy="246" r="9"/><text x="150" y="250" class="c inv b">3</text><circle class="ink" cx="112" cy="348" r="9"/><text x="112" y="352" class="c inv b">4</text><circle class="ink" cx="350" cy="250" r="9" style="fill:#c03a5a"/><text x="350" y="254" class="c b" style="fill:#fff">5</text></g>
+</svg></div><figcaption><b>A classic three-tier VPC across two AZs</b><ol><li>A user's request arrives through the <b>internet gateway</b>, the only door to the internet.</li><li>The <b>ALB</b> has a node in each public subnet. Only the load balancer is public.</li><li>The ALB spreads requests over healthy EC2 instances in <b>private</b> subnets. The Auto Scaling group spans both AZs, so losing an AZ only loses half the capacity.</li><li>The app writes to the RDS <b>primary</b>, which copies every write synchronously to the standby in the other AZ.</li><li>Pink dashed lines: instances start <b>outbound</b> connections (patches, external APIs) through the NAT gateway in their own AZ. Nothing on the internet can start a connection to them. The data subnets have no internet route at all.</li></ol></figcaption></figure>
+<h3>Getting out and getting in</h3>
+<ul>
+<li><b>NAT gateway</b>: managed, sits in a public subnet, lets private subnets start outbound IPv4 connections. Deploy one per AZ for high availability. Billed hourly plus per GB processed.</li>
+<li><b>Egress-only internet gateway</b>: outbound-only for IPv6.</li>
+<li><b>Bastion host</b> or, better, <b>Systems Manager Session Manager</b>: shell access with no open inbound ports and no SSH keys.</li>
+</ul>
+<h3>Security groups versus network ACLs</h3>
+<table class="stack"><thead><tr><th></th><th>Security group</th><th>Network ACL</th></tr></thead><tbody>
+<tr><td>Applies to</td><td>Network interface (instance)</td><td>Subnet</td></tr>
+<tr><td>State</td><td>Stateful: return traffic allowed automatically</td><td>Stateless: allow return traffic on ephemeral ports 1024–65535</td></tr>
+<tr><td>Rules</td><td>Allow only</td><td>Allow and deny, evaluated in number order</td></tr>
+<tr><td>Typical use</td><td>Reference other security groups (app tier only accepts from ALB's group)</td><td>Block a specific IP range</td></tr>
+</tbody></table>
+<h3>Connecting VPCs and on-premises networks</h3>
+<table class="stack"><thead><tr><th>Option</th><th>When it's the answer</th></tr></thead><tbody>
+<tr><td>VPC peering</td><td>A few VPCs, one-to-one; not transitive; CIDRs cannot overlap</td></tr>
+<tr><td>Transit Gateway</td><td>Many VPCs and on-premises networks through one hub; transitive routing</td></tr>
+<tr><td>Site-to-Site VPN</td><td>Encrypted over the internet, set up in minutes, cheaper, variable performance</td></tr>
+<tr><td>Direct Connect</td><td>Private dedicated link, consistent bandwidth, weeks to provision; not encrypted by default (add VPN over it or MACsec)</td></tr>
+<tr><td>DX + VPN backup</td><td>Resilient hybrid connectivity at lower cost than a second DX line</td></tr>
+<tr><td>PrivateLink (interface endpoint)</td><td>Expose one service to other VPCs or accounts privately without peering whole networks</td></tr>
+</tbody></table>
+<figure class="fg" id="fig-hybrid"><div class="scroll"><svg class="dg" viewBox="0 0 800 330" role="img" aria-label="A corporate data center connects through a customer gateway over Site-to-Site VPN and Direct Connect to a Transit Gateway, which connects three VPCs">
+<rect class="box" x="10" y="70" width="180" height="190" rx="12"/><text x="24" y="96" class="b">Corporate data center</text>
+<rect class="ink" x="30" y="114" width="140" height="40" rx="6"/><text x="100" y="139" class="c inv b">Servers, users</text>
+<path class="ln bi" d="M100 156 V186"/>
+<rect class="pub" x="30" y="190" width="140" height="48" rx="6"/><text x="100" y="211" class="c b">Customer gateway</text><text x="100" y="228" class="c m">(your router)</text>
+<path class="fl" d="M172 200 C 240 110, 300 110, 378 150"/>
+<text x="206" y="98" class="b">Site-to-Site VPN</text><text x="206" y="114" class="m">IPsec tunnels over the internet</text>
+<path class="dx" d="M172 228 C 240 300, 310 290, 378 182"/>
+<text x="206" y="300" class="b">Direct Connect</text><text x="206" y="316" class="m">private dedicated line via a DX location</text>
+<rect class="svc" x="380" y="135" width="150" height="60" rx="10"/><text x="455" y="161" class="c k b">Transit Gateway</text><text x="455" y="179" class="c k" style="font-size:11.5px">regional routing hub</text>
+<g id="vpcb"><rect class="prv" x="610" y="20" width="180" height="80" rx="10"/></g><g transform="translate(0 105)"><rect class="prv" x="610" y="20" width="180" height="80" rx="10"/></g><g transform="translate(0 210)"><rect class="prv" x="610" y="20" width="180" height="80" rx="10"/></g>
+<text x="624" y="46" class="b">VPC Production</text><text x="624" y="64" class="m">10.1.0.0/16</text><text x="624" y="82" class="m">TGW attachment</text>
+<text x="624" y="151" class="b">VPC Development</text><text x="624" y="169" class="m">10.2.0.0/16</text><text x="624" y="187" class="m">TGW attachment</text>
+<text x="624" y="256" class="b">VPC Shared services</text><text x="624" y="274" class="m">10.3.0.0/16</text><text x="624" y="292" class="m">TGW attachment</text>
+<path class="ln bi" d="M532 148 L606 64"/><path class="ln bi" d="M532 165 H606"/><path class="ln bi" d="M532 182 L606 266"/>
+</svg></div><figcaption><b>Hybrid network with a hub</b>The data center's router (customer gateway) reaches AWS two ways: a <b>VPN</b> that's encrypted and quick to set up but rides the public internet, and <b>Direct Connect</b> for steady private bandwidth. A common exam answer is DX as primary with VPN as backup. Both terminate on a <b>Transit Gateway</b>, so every VPC and the data center can reach each other through one hub. Without a TGW you'd need a peering connection for every pair of VPCs (peering isn't transitive), and the CIDR blocks must not overlap either way.</figcaption></figure>
+<h3>VPC endpoints</h3>
+<p><b>Gateway endpoints</b> exist only for S3 and DynamoDB, are free, and work through route table entries. <b>Interface endpoints</b> (PrivateLink) put an elastic network interface in your subnet for most other services, billed hourly and per GB. Both keep traffic off the internet and avoid NAT gateway charges.</p>
+<figure class="fg" id="fig-endpoints"><div class="scroll"><svg class="dg" viewBox="0 0 800 250" role="img" aria-label="Gateway endpoint path through the route table to S3 and DynamoDB, and interface endpoint ENI path through PrivateLink to other services">
+<rect class="prv" x="10" y="14" width="470" height="222" rx="12"/><text x="24" y="36" class="b">VPC</text>
+<rect class="box" x="26" y="48" width="438" height="172" rx="8"/><text x="40" y="68" class="m">Private subnet: no NAT gateway, no internet route</text>
+<rect class="ink" x="44" y="118" width="90" height="40" rx="6"/><text x="89" y="143" class="c inv b">EC2</text>
+<rect class="pub" x="170" y="80" width="190" height="44" rx="6"/><text x="182" y="98" class="b">Route table</text><text x="182" y="115" class="m">S3 prefix → gateway endpoint</text>
+<rect class="svc" x="250" y="160" width="200" height="46" rx="6"/><text x="350" y="179" class="c k b">Interface endpoint</text><text x="350" y="196" class="c k" style="font-size:11.5px">ENI with a private IP</text>
+<rect class="svc" x="400" y="84" width="140" height="36" rx="6"/><text x="470" y="107" class="c k b">Gateway endpoint</text>
+<rect class="box" x="600" y="30" width="190" height="36" rx="6"/><text x="695" y="53" class="c b">Amazon S3</text>
+<rect class="box" x="600" y="76" width="190" height="36" rx="6"/><text x="695" y="99" class="c b">DynamoDB</text>
+<rect class="box" x="600" y="150" width="190" height="64" rx="6"/><text x="614" y="174" class="b">Most other services</text><text x="614" y="194" class="m">SQS, KMS, ECR, SSM, STS…</text>
+<path class="fl" d="M134 130 H168"/><path class="fl" d="M360 102 H398"/>
+<path class="fl" d="M540 96 C 570 96, 570 48, 598 48"/><path class="fl" d="M540 108 C 570 108, 575 94, 598 94"/>
+<path class="fl" d="M134 148 C 190 148, 200 183, 248 183"/><path class="fl" d="M450 183 H598"/>
+<text x="548" y="138" class="m">free · S3 and DynamoDB only</text>
+<text x="490" y="232" class="m">PrivateLink · billed hourly + per GB</text>
+</svg></div><figcaption><b>Two ways to reach AWS services privately</b>Top path: a <b>gateway endpoint</b> is just a route table entry. Traffic to S3 or DynamoDB follows the route and never touches a NAT gateway. Bottom path: an <b>interface endpoint</b> puts a network interface with a private IP in your subnet; the service's DNS name resolves to that IP. Interface endpoints also work from on-premises over VPN or Direct Connect, and gateway endpoints don't.</figcaption></figure>
+<div class="key"><b>Exam signal:</b> "private subnet instances read from S3 and NAT costs are high" → S3 gateway endpoint. Use VPC Flow Logs to capture IP traffic metadata for troubleshooting.</div>
+</section>
+
+<section class="ch" id="c-ec2" data-g="Part I · Theory">
+<div class="hd"><h2>4. EC2, Auto Scaling and load balancing</h2></div>
+<h3>Instance families</h3>
+<p>General purpose (M, T burstable), compute optimized (C: batch, HPC, gaming servers), memory optimized (R, X: in-memory caches, large databases), storage optimized (I, D: high local IOPS), accelerated (P, G, Inf, Trn: ML and graphics). Graviton (ARM) instances give better price-performance when the software supports ARM.</p>
+<h3>Placement groups</h3>
+<ul><li><b>Cluster</b>: one AZ, packed close together for low latency and high throughput (HPC).</li><li><b>Spread</b>: each instance on distinct hardware, at most seven per AZ, for a small set of critical instances.</li><li><b>Partition</b>: groups of instances on separate racks for large distributed systems such as HDFS, Cassandra, Kafka.</li></ul>
+<h3>Purchase options</h3>
+<table class="stack"><thead><tr><th>Option</th><th>Discount and commitment</th><th>Use for</th></tr></thead><tbody>
+<tr><td>On-Demand</td><td>None</td><td>Short, unpredictable, can't be interrupted</td></tr>
+<tr><td>Savings Plans</td><td>Up to about 72%; commit $/hour for 1 or 3 years</td><td>Steady usage; Compute Savings Plans also cover Fargate and Lambda and any family or Region</td></tr>
+<tr><td>Reserved Instances</td><td>Up to about 72%; specific instance attributes for 1 or 3 years</td><td>Steady usage of one type; Convertible RIs let you change family</td></tr>
+<tr><td>Spot</td><td>Up to 90%; can be reclaimed with a 2-minute warning</td><td>Fault-tolerant, stateless, flexible work: batch, CI, rendering</td></tr>
+<tr><td>Dedicated Hosts</td><td>Physical server for you</td><td>Per-socket or per-core licenses (BYOL), compliance</td></tr>
+<tr><td>On-Demand Capacity Reservations</td><td>No discount by itself</td><td>Guarantee capacity in an AZ for a known event</td></tr>
+</tbody></table>
+<h3>Auto Scaling</h3>
+<p>An Auto Scaling group keeps a minimum, desired and maximum count across AZs and replaces unhealthy instances (use ELB health checks so app failures count). Scaling policies: <b>target tracking</b> (keep CPU at 50%) is the default answer; <b>step</b> scaling for tiered responses; <b>scheduled</b> scaling for known peaks; <b>predictive</b> scaling learns daily patterns. Launch templates replace launch configurations.</p>
+<h3>Elastic Load Balancing</h3>
+<table class="stack"><thead><tr><th>Load balancer</th><th>Layer</th><th>Pick it when</th></tr></thead><tbody>
+<tr><td>Application (ALB)</td><td>7, HTTP/HTTPS/gRPC</td><td>Path or host routing, microservices, containers, Lambda targets, Cognito auth, WAF</td></tr>
+<tr><td>Network (NLB)</td><td>4, TCP/UDP/TLS</td><td>Extreme performance, static IP or Elastic IP per AZ, non-HTTP protocols, PrivateLink</td></tr>
+<tr><td>Gateway (GWLB)</td><td>3, GENEVE</td><td>Insert third-party firewalls or inspection appliances transparently</td></tr>
+</tbody></table>
+<figure class="fg" id="fig-alb"><div class="scroll"><svg class="dg" viewBox="0 0 800 340" role="img" aria-label="Inside an Application Load Balancer: an HTTPS listener with rules routing by path and host to three target groups of EC2 instances, a Lambda function and ECS tasks, each with health checks">
+<rect class="ink" x="10" y="146" width="100" height="44" rx="8"/><text x="60" y="173" class="c inv b">Users</text><text x="60" y="210" class="c m">HTTPS request</text>
+<path class="fl" d="M110 168 H148"/>
+<rect class="prv" x="150" y="20" width="300" height="300" rx="12" style="stroke-width:2"/><text x="166" y="46" class="b">Application Load Balancer</text>
+<rect class="box" x="166" y="60" width="268" height="52" rx="6"/><text x="180" y="81" class="b">Listener · HTTPS :443</text><text x="180" y="100" class="m">certificate from ACM, terminates TLS</text>
+<text x="166" y="138" class="b">Rules (checked in priority order)</text>
+<rect class="box" x="166" y="150" width="268" height="44" rx="6"/><text x="180" y="169" class="b">1 · path is /api/*</text><text x="180" y="185" class="m">→ forward to target group api</text>
+<rect class="box" x="166" y="205" width="268" height="44" rx="6"/><text x="180" y="224" class="b">2 · host is img.example.com</text><text x="180" y="240" class="m">→ forward to target group images</text>
+<rect class="box" x="166" y="260" width="268" height="44" rx="6"/><text x="180" y="279" class="b">Default rule</text><text x="180" y="295" class="m">→ forward to target group web</text>
+<g id="tgb"><rect class="box" x="500" y="20" width="290" height="92" rx="8"/></g><g transform="translate(0 108)"><rect class="box" x="500" y="20" width="290" height="92" rx="8"/></g><g transform="translate(0 216)"><rect class="box" x="500" y="20" width="290" height="92" rx="8"/></g>
+<text x="514" y="40" class="b">Target group: api (instances)</text>
+<rect class="ink" x="514" y="50" width="90" height="30" rx="5"/><text x="559" y="70" class="c inv">EC2 · AZ a</text><rect class="ink" x="614" y="50" width="90" height="30" rx="5"/><text x="659" y="70" class="c inv">EC2 · AZ b</text>
+<text x="514" y="100" class="m">health check GET /health every 30 s</text>
+<text x="514" y="148" class="b">Target group: images (Lambda)</text>
+<rect class="svc" x="514" y="158" width="124" height="30" rx="5"/><text x="576" y="178" class="c k">Lambda function</text>
+<text x="514" y="208" class="m">request is passed to Lambda as JSON</text>
+<text x="514" y="256" class="b">Target group: web (IP targets)</text>
+<rect class="ink" x="514" y="266" width="122" height="30" rx="5"/><text x="575" y="286" class="c inv">ECS task · AZ a</text><rect class="ink" x="646" y="266" width="122" height="30" rx="5"/><text x="707" y="286" class="c inv">ECS task · AZ b</text>
+<text x="514" y="320" class="m">unhealthy targets get no traffic</text>
+<path class="fl" d="M434 172 C 470 172, 465 66, 498 66"/><path class="fl" d="M434 227 C 470 227, 465 174, 498 174"/><path class="fl" d="M434 282 H498"/>
+</svg></div><figcaption><b>How an ALB decides where a request goes</b><ol><li>The <b>listener</b> accepts HTTPS on port 443 and decrypts it with a certificate from ACM, so instances don't handle TLS.</li><li><b>Rules</b> match on path, host header, HTTP method, query string or source IP, in priority order, and the default rule catches everything else.</li><li>Each rule forwards to a <b>target group</b>: EC2 instances, IP addresses (containers), or a Lambda function. Health checks remove failing targets automatically.</li></ol>Security group chain to remember: the ALB's group allows 443 from <code>0.0.0.0/0</code>; the app's group allows the app port only from the ALB's security group ID. An NLB works the same way at layer 4 with TCP/UDP listeners and no content-based rules.</figcaption></figure>
+<p>Features to know: cross-zone load balancing, connection draining (deregistration delay), sticky sessions (prefer moving session state to ElastiCache or DynamoDB instead), SSL/TLS termination with certificates from ACM, and SNI for many certificates on one listener.</p>
+</section>
+
+<section class="ch" id="c-serverless" data-g="Part I · Theory">
+<div class="hd"><h2>5. Containers and serverless compute</h2></div>
+<ul>
+<li><b>Lambda</b>: event-driven functions, up to 15 minutes, up to 10 GB memory, billed per millisecond. Use reserved concurrency to cap and provisioned concurrency to remove cold starts. Put a function in a VPC to reach private resources; use RDS Proxy to pool database connections from many invocations.</li>
+<li><b>ECS</b> (AWS-native orchestration) and <b>EKS</b> (managed Kubernetes): pick EKS when the team already uses Kubernetes or needs portability.</li>
+<li><b>Fargate</b>: run containers on ECS or EKS without managing servers. Choose EC2 launch type only when you need GPUs, specific instance control or cheaper steady capacity.</li>
+<li><b>App Runner</b>: simplest way to run a web app or API from source or an image.</li>
+<li><b>Elastic Beanstalk</b>: platform service for classic web apps; you upload code, it builds the environment.</li>
+<li><b>AWS Batch</b>: managed batch job queues, often on Spot.</li>
+<li><b>Step Functions</b>: orchestrate multi-step workflows with retries, branching and human approval; Standard for long-running, Express for high-volume short ones.</li>
+</ul>
+<div class="key"><b>Exam signal:</b> job takes longer than 15 minutes → not Lambda; use Fargate, Batch or EC2.</div>
+</section>
+
+<section class="ch" id="c-storage" data-g="Part I · Theory">
+<div class="hd"><h2>6. Storage: S3, EBS, EFS, FSx</h2></div>
+<h3>Amazon S3</h3>
+<p>Object storage, objects up to 5 TB (use multipart upload above 100 MB), strong read-after-write consistency, 11 nines of durability. Security: Block Public Access, bucket policies, IAM, encryption (SSE-S3 default, SSE-KMS for audit and key control, SSE-C, client-side), presigned URLs for temporary access, Object Lock (WORM, compliance or governance mode), MFA Delete.</p>
+<table class="stack"><thead><tr><th>Storage class</th><th>Use it for</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Standard</td><td>Frequently accessed</td><td>No retrieval fee</td></tr>
+<tr><td>Intelligent-Tiering</td><td>Unknown or changing access</td><td>Small monitoring fee, moves objects automatically</td></tr>
+<tr><td>Standard-IA</td><td>Infrequent but immediate access</td><td>Retrieval fee, 30-day minimum</td></tr>
+<tr><td>One Zone-IA</td><td>Re-creatable infrequent data</td><td>Single AZ</td></tr>
+<tr><td>Glacier Instant Retrieval</td><td>Archive read about once a quarter, milliseconds</td><td>90-day minimum</td></tr>
+<tr><td>Glacier Flexible Retrieval</td><td>Archive, minutes to 12 hours</td><td>Expedited, standard, bulk</td></tr>
+<tr><td>Glacier Deep Archive</td><td>Rarely read, 7–10 year retention</td><td>Cheapest, 12–48 hours</td></tr>
+</tbody></table>
+<p>Also know: lifecycle rules (transition and expire), versioning, replication (CRR across Regions, SRR within one; versioning required), S3 Transfer Acceleration for long-distance uploads, Requester Pays, S3 Event Notifications to Lambda, SQS, SNS or EventBridge, and performance of at least 3,500 writes and 5,500 reads per second per prefix.</p>
+<h3>Block and file storage</h3>
+<table class="stack"><thead><tr><th>Service</th><th>What it is</th><th>Pick it when</th></tr></thead><tbody>
+<tr><td>EBS gp3</td><td>SSD block volume in one AZ</td><td>Default boot and data volumes; set IOPS and throughput separately from size</td></tr>
+<tr><td>EBS io2 Block Express</td><td>Provisioned IOPS SSD</td><td>Databases needing very high sustained IOPS; Multi-Attach in one AZ</td></tr>
+<tr><td>EBS st1 / sc1</td><td>HDD</td><td>Throughput-heavy sequential (logs, big data) / cold, cheapest</td></tr>
+<tr><td>Instance store</td><td>Physically attached disk</td><td>Highest IOPS, temporary data; lost when the instance stops</td></tr>
+<tr><td>EFS</td><td>Managed NFS, Linux, multi-AZ</td><td>Many Linux instances or containers sharing files; IA tiers and lifecycle</td></tr>
+<tr><td>FSx for Windows File Server</td><td>SMB, Active Directory</td><td>Windows file shares, DFS</td></tr>
+<tr><td>FSx for Lustre</td><td>Parallel file system</td><td>HPC and ML; links to S3</td></tr>
+<tr><td>FSx for NetApp ONTAP / OpenZFS</td><td>Multi-protocol / ZFS</td><td>Lift-and-shift NAS workloads</td></tr>
+</tbody></table>
+<p>EBS snapshots are incremental and stored in S3; copy them across Regions for DR. Data Lifecycle Manager automates them. <b>Storage Gateway</b> connects on-premises apps to AWS storage: S3 File Gateway (NFS/SMB to S3), Volume Gateway (iSCSI), Tape Gateway (virtual tape library to Glacier).</p>
+</section>
+
+<section class="ch" id="c-db" data-g="Part I · Theory">
+<div class="hd"><h2>7. Databases</h2></div>
+<table class="stack"><thead><tr><th>Need</th><th>Service</th></tr></thead><tbody>
+<tr><td>Relational, managed, standard engines</td><td>RDS (MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, Db2)</td></tr>
+<tr><td>Relational, highest performance and availability</td><td>Aurora (6 copies across 3 AZs, up to 15 replicas, fast failover)</td></tr>
+<tr><td>Unpredictable or intermittent relational load</td><td>Aurora Serverless v2</td></tr>
+<tr><td>Relational across Regions with sub-second replication</td><td>Aurora Global Database</td></tr>
+<tr><td>Key-value at any scale, single-digit ms</td><td>DynamoDB</td></tr>
+<tr><td>Microsecond reads for DynamoDB</td><td>DAX</td></tr>
+<tr><td>Caching, sessions, leaderboards</td><td>ElastiCache (Redis OSS/Valkey for persistence and replication; Memcached for simple multi-threaded cache)</td></tr>
+<tr><td>Data warehouse, SQL analytics</td><td>Redshift</td></tr>
+<tr><td>Document (MongoDB-compatible)</td><td>DocumentDB</td></tr>
+<tr><td>Graph relationships</td><td>Neptune</td></tr>
+<tr><td>Time series</td><td>Timestream</td></tr>
+<tr><td>Immutable, verifiable ledger</td><td>QLDB is retired; use Aurora PostgreSQL with audit, or a ledger pattern</td></tr>
+<tr><td>Wide-column, Cassandra-compatible</td><td>Keyspaces</td></tr>
+</tbody></table>
+<h3>RDS: Multi-AZ versus read replicas</h3>
+<figure class="fg" id="fig-db"><div class="scroll"><svg class="dg" viewBox="0 0 800 300" role="img" aria-label="Three panels: RDS Multi-AZ with a primary and synchronous standby; read replicas receiving asynchronous copies including one in another Region; an Aurora cluster with a writer and readers sharing a volume with six copies across three AZs">
+<g id="pnl"><rect class="box" x="10" y="10" width="250" height="280" rx="10"/></g><g transform="translate(265 0)"><rect class="box" x="10" y="10" width="250" height="280" rx="10"/></g><g transform="translate(530 0)"><rect class="box" x="10" y="10" width="250" height="280" rx="10"/></g>
+<text x="24" y="36" class="b">RDS Multi-AZ</text><text x="24" y="54" class="m">goal: availability</text>
+<rect class="ink" x="85" y="68" width="100" height="32" rx="6"/><text x="135" y="89" class="c inv b">App</text>
+<path class="fl" d="M120 100 L80 136"/>
+<rect class="svc" x="30" y="138" width="95" height="44" rx="6"/><text x="77" y="157" class="c k b">Primary</text><text x="77" y="173" class="c k" style="font-size:11.5px">AZ a</text>
+<rect class="gh" x="145" y="138" width="95" height="44" rx="6" style="stroke:var(--em);stroke-dasharray:0"/><text x="192" y="157" class="c b">Standby</text><text x="192" y="173" class="c m">AZ b</text>
+<path class="ln bi" d="M127 160 H143"/><text x="135" y="132" class="c m">sync</text>
+<text x="24" y="214" class="m">Standby serves no reads</text><text x="24" y="231" class="m">On failure, the DNS endpoint</text><text x="24" y="248" class="m">flips to the standby (1–2 min)</text><text x="24" y="265" class="m">Same endpoint, no app change</text>
+<text x="289" y="36" class="b">Read replicas</text><text x="289" y="54" class="m">goal: read scaling</text>
+<rect class="ink" x="350" y="68" width="100" height="32" rx="6"/><text x="400" y="89" class="c inv b">App</text>
+<path class="fl" d="M380 100 L340 128"/><text x="292" y="114" class="m">writes</text>
+<path class="ln" d="M440 100 L460 118"/><text x="458" y="106" class="m">reads</text>
+<rect class="svc" x="292" y="132" width="90" height="40" rx="6"/><text x="337" y="157" class="c k b">Primary</text>
+<rect class="box" x="412" y="122" width="100" height="30" rx="6"/><text x="462" y="142" class="c b">Replica 1</text>
+<rect class="box" x="412" y="160" width="100" height="30" rx="6"/><text x="462" y="180" class="c b">Replica 2</text>
+<rect class="pub" x="412" y="198" width="100" height="40" rx="6"/><text x="462" y="215" class="c b">Replica 3</text><text x="462" y="231" class="c m">other Region</text>
+<path class="alt" d="M382 145 C 396 145, 396 137, 410 137"/><path class="alt" d="M382 158 C 396 158, 396 175, 410 175"/><path class="alt" d="M372 172 C 380 214, 392 218, 410 218"/>
+<text x="289" y="262" class="m">async copies: replicas can lag</text><text x="289" y="279" class="m">promote manually for DR</text>
+<text x="554" y="36" class="b">Aurora cluster</text><text x="554" y="54" class="m">goal: both, with shared storage</text>
+<rect class="svc" x="560" y="68" width="95" height="36" rx="6"/><text x="607" y="91" class="c k b">Writer</text>
+<rect class="box" x="675" y="68" width="95" height="36" rx="6"/><text x="722" y="91" class="c b">Readers</text>
+<path class="ln bi" d="M607 106 V138"/><path class="ln" d="M722 138 V106" style="marker-end:url(#ar)"/>
+<rect class="prv" x="554" y="140" width="222" height="88" rx="8"/><text x="566" y="160" class="b">Shared cluster volume</text>
+<g id="cp"><rect class="ink" x="570" y="170" width="24" height="22" rx="3"/><rect class="ink" x="600" y="170" width="24" height="22" rx="3"/></g><g transform="translate(70 0)"><rect class="ink" x="570" y="170" width="24" height="22" rx="3"/><rect class="ink" x="600" y="170" width="24" height="22" rx="3"/></g><g transform="translate(140 0)"><rect class="ink" x="570" y="170" width="24" height="22" rx="3"/><rect class="ink" x="600" y="170" width="24" height="22" rx="3"/></g>
+<text x="597" y="214" class="c m">AZ a</text><text x="667" y="214" class="c m">AZ b</text><text x="737" y="214" class="c m">AZ c</text>
+<text x="554" y="252" class="m">6 copies across 3 AZs</text><text x="554" y="269" class="m">up to 15 readers, one endpoint</text><text x="554" y="286" class="m">failover to a reader in ~30 s</text>
+</svg></div><figcaption><b>Three ways to protect and scale a relational database</b>Multi-AZ is insurance: a hidden copy that takes over automatically. Read replicas are extra capacity: separate endpoints you point read queries at, copied asynchronously, and promotable for DR. Aurora separates compute from storage: every instance reads the same volume, which stores six copies across three AZs, so a reader can take over as writer quickly without copying data.</figcaption></figure>
+<table class="stack"><thead><tr><th></th><th>Multi-AZ</th><th>Read replica</th></tr></thead><tbody>
+<tr><td>Purpose</td><td>Availability and failover</td><td>Read scaling (and DR if cross-Region)</td></tr>
+<tr><td>Replication</td><td>Synchronous</td><td>Asynchronous</td></tr>
+<tr><td>Serves reads?</td><td>Classic standby no; Multi-AZ DB cluster has 2 readable standbys</td><td>Yes, separate endpoint</td></tr>
+<tr><td>Failover</td><td>Automatic, same DNS name</td><td>Manual promotion</td></tr>
+</tbody></table>
+<p>Encryption at rest must be chosen at creation; to encrypt an existing unencrypted RDS instance, snapshot it, copy the snapshot with encryption, and restore. Store credentials in <b>Secrets Manager</b> with automatic rotation. <b>RDS Proxy</b> pools connections for Lambda and spiky apps and speeds failover.</p>
+<h3>DynamoDB essentials</h3>
+<p>On-demand capacity for unpredictable traffic, provisioned with auto scaling for steady traffic. Global tables give multi-Region, multi-active replication. Streams feed Lambda for change data capture. Point-in-time recovery restores to any second in the last 35 days. TTL expires items for free. Choose a high-cardinality partition key to avoid hot partitions.</p>
+</section>
+
+<section class="ch" id="c-decouple" data-g="Part I · Theory">
+<div class="hd"><h2>8. Decoupling and integration</h2></div>
+<table class="stack"><thead><tr><th>Service</th><th>Model</th><th>Pick it when</th></tr></thead><tbody>
+<tr><td>SQS Standard</td><td>Queue, pull, at-least-once, best-effort order</td><td>Buffer work between tiers, absorb spikes, nearly unlimited throughput</td></tr>
+<tr><td>SQS FIFO</td><td>Exactly-once processing, strict order per message group</td><td>Order matters (payments, sequence of commands); 300 msg/s, 3,000 with batching, higher in high-throughput mode</td></tr>
+<tr><td>SNS</td><td>Pub/sub push</td><td>Fan out one event to many subscribers (SQS, Lambda, HTTP, email, SMS)</td></tr>
+<tr><td>SNS + SQS fan-out</td><td>Topic → several queues</td><td>Several independent consumers each processing every message</td></tr>
+<tr><td>EventBridge</td><td>Event bus with rules</td><td>Route events by content, SaaS sources, schedules, cross-account events</td></tr>
+<tr><td>Kinesis Data Streams</td><td>Ordered stream, replay, shards</td><td>Real-time ingestion with several consumers, custom processing</td></tr>
+<tr><td>Amazon Data Firehose</td><td>Managed delivery</td><td>Load streaming data into S3, Redshift, OpenSearch with no code; buffers, near real-time</td></tr>
+<tr><td>Amazon MQ</td><td>Managed ActiveMQ/RabbitMQ</td><td>Migrating apps that use JMS, AMQP, MQTT without rewriting</td></tr>
+<tr><td>Step Functions</td><td>Workflow orchestration</td><td>Coordinated multi-step processes with state</td></tr>
+<tr><td>API Gateway</td><td>Managed API front door</td><td>REST, HTTP and WebSocket APIs; throttling, caching, auth, usage plans</td></tr>
+</tbody></table>
+<figure class="fg" id="fig-decouple"><div class="scroll"><svg class="dg" viewBox="0 0 800 300" role="img" aria-label="Fan-out: an S3 upload event goes to an SNS topic, which delivers to three SQS queues each with its own consumer and a dead-letter queue; streaming: devices to Kinesis Data Streams to Lambda to Firehose to S3 to Athena">
+<text x="10" y="22" class="b">Fan-out: one event, many independent consumers</text>
+<rect class="prv" x="10" y="64" width="110" height="50" rx="8"/><text x="65" y="86" class="c b">S3 upload</text><text x="65" y="103" class="c m">event</text>
+<rect class="svc" x="160" y="64" width="110" height="50" rx="8"/><text x="215" y="94" class="c k b">SNS topic</text>
+<rect class="box" x="320" y="36" width="150" height="32" rx="6"/><text x="395" y="57" class="c b">SQS: thumbnails</text>
+<rect class="box" x="320" y="82" width="150" height="32" rx="6"/><text x="395" y="103" class="c b">SQS: metadata</text>
+<rect class="box" x="320" y="128" width="150" height="32" rx="6"/><text x="395" y="149" class="c b">SQS: moderation</text>
+<rect class="ink" x="520" y="36" width="150" height="32" rx="6"/><text x="595" y="57" class="c inv">Lambda resize</text>
+<rect class="ink" x="520" y="82" width="150" height="32" rx="6"/><text x="595" y="103" class="c inv">ASG of workers</text>
+<rect class="ink" x="520" y="128" width="150" height="32" rx="6"/><text x="595" y="149" class="c inv">Lambda moderate</text>
+<rect class="pub" x="690" y="128" width="100" height="32" rx="6"/><text x="740" y="149" class="c b">DLQ</text>
+<path class="fl" d="M120 89 H158"/>
+<path class="fl" d="M270 89 C 295 89, 295 52, 318 52"/><path class="fl" d="M270 89 C 295 89, 295 98, 318 98"/><path class="fl" d="M270 89 C 295 89, 295 144, 318 144"/>
+<path class="fl" d="M470 52 H518"/><path class="fl" d="M470 98 H518"/><path class="fl" d="M470 144 H518"/>
+<text x="476" y="30" class="m">consumers poll</text>
+<path class="alt" d="M395 160 V178 H740 V162"/><text x="480" y="194" class="m">message failed 5 times → dead-letter queue</text>
+<path class="az" d="M10 208 H790"/>
+<text x="10" y="232" class="b">Streaming: real-time ingestion and analytics</text>
+<rect class="ink" x="10" y="248" width="90" height="40" rx="6"/><text x="55" y="273" class="c inv b">Devices</text>
+<rect class="svc" x="125" y="248" width="160" height="40" rx="6"/><text x="205" y="273" class="c k b">Kinesis Data Streams</text>
+<rect class="box" x="310" y="248" width="110" height="40" rx="6"/><text x="365" y="273" class="c b">Lambda/Flink</text>
+<rect class="svc" x="445" y="248" width="90" height="40" rx="6"/><text x="490" y="273" class="c k b">Firehose</text>
+<rect class="prv" x="560" y="248" width="100" height="40" rx="6"/><text x="610" y="273" class="c b">S3 data lake</text>
+<rect class="box" x="685" y="248" width="105" height="40" rx="6"/><text x="737" y="273" class="c b">Athena + BI</text>
+<path class="fl" d="M100 268 H123"/><path class="fl" d="M285 268 H308"/><path class="fl" d="M420 268 H443"/><path class="fl" d="M535 268 H558"/><path class="fl" d="M660 268 H683"/>
+</svg></div><figcaption><b>Decoupling patterns</b>Top: SNS <b>pushes</b> a copy of each event into every subscribed queue, and each consumer <b>pulls</b> from its own queue at its own pace. If the moderation service is down, its messages wait in its queue while the other two keep working; messages that keep failing land in a dead-letter queue for inspection. Bottom: Kinesis keeps an ordered, replayable stream; a transform step cleans records, Firehose batches them into S3 as Parquet, and Athena queries them with SQL.</figcaption></figure>
+<p>SQS details: visibility timeout (set longer than processing time), long polling (WaitTimeSeconds up to 20 s, fewer empty responses), dead-letter queues for poison messages, message retention up to 14 days, 256 KB max message (use the extended client with S3 for larger). Scale an Auto Scaling group on queue depth per instance.</p>
+</section>
+
+<section class="ch" id="c-edge" data-g="Part I · Theory">
+<div class="hd"><h2>9. DNS, CDN and global delivery</h2></div>
+<h3>Route 53 routing policies</h3>
+<table class="stack"><thead><tr><th>Policy</th><th>Use</th></tr></thead><tbody>
+<tr><td>Simple</td><td>One resource</td></tr>
+<tr><td>Weighted</td><td>Split traffic by percentage, blue/green, canary</td></tr>
+<tr><td>Latency</td><td>Send users to the Region with lowest latency</td></tr>
+<tr><td>Failover</td><td>Active-passive with health checks</td></tr>
+<tr><td>Geolocation</td><td>By user's country or continent (compliance, localization)</td></tr>
+<tr><td>Geoproximity</td><td>By distance, with a bias to shift traffic</td></tr>
+<tr><td>Multivalue answer</td><td>Up to 8 healthy records, client-side spread</td></tr>
+<tr><td>IP-based</td><td>Route by the client's CIDR range</td></tr>
+</tbody></table>
+<p>Alias records point to AWS resources (ALB, CloudFront, S3 website) at no query charge and work at the zone apex; CNAMEs can't be used at the apex.</p>
+<h3>CloudFront versus Global Accelerator</h3>
+<table class="stack"><thead><tr><th></th><th>CloudFront</th><th>Global Accelerator</th></tr></thead><tbody>
+<tr><td>What it does</td><td>Caches HTTP content at the edge</td><td>Routes TCP/UDP over the AWS backbone to the closest healthy endpoint</td></tr>
+<tr><td>Entry point</td><td>DNS name</td><td>Two static anycast IPs</td></tr>
+<tr><td>Pick it for</td><td>Static and dynamic web content, video, protecting an S3 origin</td><td>Gaming, VoIP, IoT, non-HTTP, fast Regional failover, IP allow-lists</td></tr>
+</tbody></table>
+<figure class="fg" id="fig-edge"><div class="scroll"><svg class="dg" viewBox="0 0 800 320" role="img" aria-label="Users resolve DNS with Route 53 and reach the nearest CloudFront edge location, which routes static paths to a private S3 bucket and API paths to an ALB; below, game clients reach Global Accelerator static IPs, which route over the AWS network to an NLB in the healthy Region">
+<rect class="ink" x="10" y="44" width="130" height="36" rx="6"/><text x="75" y="67" class="c inv b">User in Lima</text>
+<rect class="ink" x="10" y="112" width="130" height="36" rx="6"/><text x="75" y="135" class="c inv b">User in Tokyo</text>
+<rect class="pub" x="168" y="4" width="112" height="30" rx="6"/><text x="224" y="24" class="c b">Route 53 DNS</text>
+<path class="ln" d="M120 44 L168 26"/>
+<rect class="svc" x="300" y="46" width="190" height="96" rx="10"/><text x="395" y="70" class="c k b">CloudFront</text><text x="395" y="89" class="c k" style="font-size:11.5px">nearest edge location</text><text x="395" y="106" class="c k" style="font-size:11.5px">cache · WAF · Shield</text><text x="395" y="123" class="c k" style="font-size:11.5px">TLS with ACM certificate</text>
+<path class="fl" d="M140 62 H298"/><path class="fl" d="M140 130 H298"/>
+<rect class="prv" x="580" y="30" width="210" height="50" rx="8"/><text x="594" y="52" class="b">S3 bucket (private)</text><text x="594" y="70" class="m">via Origin Access Control</text>
+<rect class="prv" x="580" y="110" width="210" height="50" rx="8"/><text x="594" y="132" class="b">ALB → app servers</text><text x="594" y="150" class="m">us-east-1 · dynamic content</text>
+<path class="fl" d="M490 75 C 530 75, 540 55, 578 55"/><path class="fl" d="M490 115 C 530 115, 540 135, 578 135"/>
+<text x="500" y="56" class="m">/static/*</text><text x="500" y="146" class="m">/api/*</text>
+<text x="300" y="162" class="m">origins are contacted only on a cache miss</text>
+<path class="az" d="M10 184 H790"/>
+<text x="10" y="210" class="b">Global Accelerator: non-HTTP traffic, fixed IPs, fast Regional failover</text>
+<rect class="ink" x="10" y="232" width="130" height="38" rx="6"/><text x="75" y="256" class="c inv b">Game clients</text>
+<rect class="svc" x="190" y="226" width="240" height="50" rx="10"/><text x="310" y="247" class="c k b">Global Accelerator</text><text x="310" y="264" class="c k" style="font-size:11.5px">2 static anycast IPs · TCP/UDP</text>
+<rect class="prv" x="580" y="206" width="210" height="38" rx="8"/><text x="594" y="230" class="b">NLB · us-east-1 (active)</text>
+<rect class="box" x="580" y="258" width="210" height="38" rx="8"/><text x="594" y="282" class="b">NLB · eu-west-1 (failover)</text>
+<path class="fl" d="M140 251 H188"/><path class="fl" d="M430 244 C 500 244, 520 225, 578 225"/><path class="alt" d="M430 258 C 500 258, 520 277, 578 277"/>
+<text x="190" y="304" class="m">traffic enters AWS at the nearest edge and rides the AWS backbone, not the public internet</text>
+</svg></div><figcaption><b>Getting users to your app fast</b>Route 53 answers the DNS lookup with the CloudFront domain (an alias record). The user connects to the nearest edge location; cached files are served right there, and misses go to the origin chosen by path: the private S3 bucket for <code>/static/*</code>, the ALB for <code>/api/*</code>. Global Accelerator doesn't cache: it gives clients two fixed IPs and steers each connection to the closest healthy endpoint, switching Regions within seconds if one fails.</figcaption></figure>
+<p>CloudFront details: Origin Access Control (OAC) so only CloudFront can read a private S3 bucket; signed URLs (one file) and signed cookies (many files); geo restriction; field-level encryption; Lambda@Edge and CloudFront Functions; integrates with WAF and Shield.</p>
+</section>
+
+<section class="ch" id="c-sec" data-g="Part I · Theory">
+<div class="hd"><h2>10. Security, encryption and compliance services</h2></div>
+<table class="stack"><thead><tr><th>Service</th><th>One-line job</th></tr></thead><tbody>
+<tr><td>KMS</td><td>Create and control encryption keys; customer managed keys for rotation and key policies; multi-Region keys</td></tr>
+<tr><td>CloudHSM</td><td>Dedicated single-tenant HSM, FIPS 140-2 Level 3, you control keys fully</td></tr>
+<tr><td>ACM</td><td>Free public TLS certificates with automatic renewal, for ALB, CloudFront, API Gateway</td></tr>
+<tr><td>Secrets Manager</td><td>Store and automatically rotate database credentials and API keys</td></tr>
+<tr><td>SSM Parameter Store</td><td>Configuration and secrets; cheaper, no built-in rotation</td></tr>
+<tr><td>WAF</td><td>Layer 7 filter: SQL injection, XSS, rate limiting, geo blocking on ALB, CloudFront, API Gateway</td></tr>
+<tr><td>Shield Standard / Advanced</td><td>Free DDoS protection / enhanced with 24×7 response team and cost protection</td></tr>
+<tr><td>Firewall Manager</td><td>Central WAF, Shield, security group rules across an Organization</td></tr>
+<tr><td>Network Firewall</td><td>Stateful managed firewall for VPC traffic, domain filtering</td></tr>
+<tr><td>GuardDuty</td><td>Threat detection from CloudTrail, VPC Flow Logs, DNS logs</td></tr>
+<tr><td>Inspector</td><td>Vulnerability scanning of EC2, container images, Lambda</td></tr>
+<tr><td>Macie</td><td>Find sensitive data (PII) in S3</td></tr>
+<tr><td>Security Hub</td><td>Aggregate findings and check against standards</td></tr>
+<tr><td>Detective</td><td>Investigate the root cause of findings</td></tr>
+<tr><td>CloudTrail</td><td>Who did what: API call history; organization trail across accounts</td></tr>
+<tr><td>AWS Config</td><td>Resource configuration history and compliance rules, auto-remediation</td></tr>
+<tr><td>Artifact</td><td>Download AWS compliance reports (SOC, PCI)</td></tr>
+<tr><td>Audit Manager</td><td>Collect evidence for audits continuously</td></tr>
+</tbody></table>
+<div class="key"><b>Exam signal:</b> "encrypt in transit" → TLS with ACM certificates; "audit who used the key" → SSE-KMS plus CloudTrail; "keys must never leave customer-controlled hardware" → CloudHSM.</div>
+</section>
+
+<section class="ch" id="c-ops" data-g="Part I · Theory">
+<div class="hd"><h2>11. Monitoring, automation and governance</h2></div>
+<ul>
+<li><b>CloudWatch</b>: metrics (memory and disk need the CloudWatch agent), alarms that trigger Auto Scaling, SNS or EC2 actions, Logs with metric filters, dashboards, Synthetics canaries.</li>
+<li><b>CloudFormation</b>: infrastructure as code; StackSets deploy across accounts and Regions. <b>CDK</b> writes it in a programming language.</li>
+<li><b>Systems Manager</b>: Session Manager, Patch Manager, Run Command, Automation, Parameter Store.</li>
+<li><b>X-Ray</b>: distributed tracing to find latency across services.</li>
+<li><b>Trusted Advisor</b>: checks on cost, security, fault tolerance, performance, service limits.</li>
+<li><b>Service Quotas</b>, <b>Health Dashboard</b>, <b>Compute Optimizer</b> (right-sizing recommendations).</li>
+</ul>
+</section>
+
+<section class="ch" id="c-data" data-g="Part I · Theory">
+<div class="hd"><h2>12. Analytics and data pipelines</h2></div>
+<table class="stack"><thead><tr><th>Service</th><th>Use</th></tr></thead><tbody>
+<tr><td>Athena</td><td>Serverless SQL directly on S3; use Parquet and partitions to cut cost</td></tr>
+<tr><td>Glue</td><td>Serverless ETL, Data Catalog, crawlers that discover schemas</td></tr>
+<tr><td>Lake Formation</td><td>Build a data lake on S3 with fine-grained (column and row) permissions</td></tr>
+<tr><td>EMR</td><td>Managed Hadoop/Spark for big data processing</td></tr>
+<tr><td>Redshift / Redshift Spectrum</td><td>Data warehouse / query S3 data from Redshift</td></tr>
+<tr><td>OpenSearch Service</td><td>Search, log analytics, dashboards</td></tr>
+<tr><td>QuickSight</td><td>Business intelligence dashboards</td></tr>
+<tr><td>Kinesis Data Streams / Firehose / Managed Service for Apache Flink</td><td>Ingest / deliver / analyze streams in real time</td></tr>
+<tr><td>MSK</td><td>Managed Apache Kafka</td></tr>
+</tbody></table>
+<p>Typical pipeline answer: devices → Kinesis Data Streams → Lambda or Flink transforms → Firehose → S3 (Parquet) → Glue Data Catalog → Athena → QuickSight.</p>
+</section>
+
+<section class="ch" id="c-dr" data-g="Part I · Theory">
+<div class="hd"><h2>13. Disaster recovery and migration</h2></div>
+<p><b>RPO</b> (recovery point objective) is how much data you can lose; <b>RTO</b> (recovery time objective) is how long you can be down. Lower values cost more.</p>
+<table class="stack"><thead><tr><th>Strategy</th><th>RPO / RTO</th><th>How</th></tr></thead><tbody>
+<tr><td>Backup and restore</td><td>Hours</td><td>AWS Backup, snapshots copied to another Region; rebuild with CloudFormation</td></tr>
+<tr><td>Pilot light</td><td>Minutes / tens of minutes</td><td>Core data replicated live (database), servers off until needed</td></tr>
+<tr><td>Warm standby</td><td>Seconds / minutes</td><td>Scaled-down full copy always running, scale up on failover</td></tr>
+<tr><td>Multi-site active-active</td><td>Near zero</td><td>Full capacity in two Regions; Route 53, Aurora Global, DynamoDB global tables</td></tr>
+</tbody></table>
+<figure class="fg" id="fig-dr"><div class="scroll"><svg class="dg" viewBox="0 0 800 300" role="img" aria-label="Four DR strategies compared: what runs in the recovery Region for backup and restore, pilot light, warm standby and active-active">
+<text x="315" y="18" class="c b">Primary Region</text><text x="655" y="18" class="c b">Recovery Region</text>
+<g id="prim"><rect class="prv" x="190" y="30" width="250" height="56" rx="8"/><rect class="ink" x="205" y="42" width="60" height="32" rx="5"/><rect class="ink" x="275" y="42" width="60" height="32" rx="5"/><rect class="svc" x="345" y="42" width="80" height="32" rx="5"/><rect class="box" x="520" y="30" width="270" height="56" rx="8"/></g>
+<g transform="translate(0 68)"><rect class="prv" x="190" y="30" width="250" height="56" rx="8"/><rect class="ink" x="205" y="42" width="60" height="32" rx="5"/><rect class="ink" x="275" y="42" width="60" height="32" rx="5"/><rect class="svc" x="345" y="42" width="80" height="32" rx="5"/><rect class="box" x="520" y="30" width="270" height="56" rx="8"/></g><g transform="translate(0 136)"><rect class="prv" x="190" y="30" width="250" height="56" rx="8"/><rect class="ink" x="205" y="42" width="60" height="32" rx="5"/><rect class="ink" x="275" y="42" width="60" height="32" rx="5"/><rect class="svc" x="345" y="42" width="80" height="32" rx="5"/><rect class="box" x="520" y="30" width="270" height="56" rx="8"/></g><g transform="translate(0 204)"><rect class="prv" x="190" y="30" width="250" height="56" rx="8"/><rect class="ink" x="205" y="42" width="60" height="32" rx="5"/><rect class="ink" x="275" y="42" width="60" height="32" rx="5"/><rect class="svc" x="345" y="42" width="80" height="32" rx="5"/><rect class="box" x="520" y="30" width="270" height="56" rx="8"/></g>
+<g class="pl"><text x="235" y="63" class="c inv b">App</text><text x="305" y="63" class="c inv b">App</text><text x="385" y="63" class="c k b">DB</text></g>
+<text x="235" y="131" class="c inv b">App</text><text x="305" y="131" class="c inv b">App</text><text x="385" y="131" class="c k b">DB</text>
+<text x="235" y="199" class="c inv b">App</text><text x="305" y="199" class="c inv b">App</text><text x="385" y="199" class="c k b">DB</text>
+<text x="235" y="267" class="c inv b">App</text><text x="305" y="267" class="c inv b">App</text><text x="385" y="267" class="c k b">DB</text>
+<text x="10" y="52" class="b">Backup and restore</text><text x="10" y="70" class="m">RPO/RTO: hours · cheapest</text>
+<text x="10" y="120" class="b">Pilot light</text><text x="10" y="138" class="m">RPO min · RTO tens of min</text>
+<text x="10" y="188" class="b">Warm standby</text><text x="10" y="206" class="m">RPO sec · RTO minutes</text>
+<text x="10" y="256" class="b">Active-active</text><text x="10" y="274" class="m">RPO/RTO near zero · priciest</text>
+<path class="alt" d="M442 58 H518"/><path class="fl" d="M442 126 H518"/><path class="fl" d="M442 194 H518"/><path class="fl" d="M442 262 H518" style="marker-start:url(#arg)"/>
+<text x="452" y="50" class="m">backups</text><text x="452" y="118" class="m">replicate</text><text x="452" y="186" class="m">replicate</text><text x="452" y="254" class="m">live sync</text>
+<rect class="pub" x="535" y="42" width="130" height="32" rx="5"/><text x="600" y="63" class="c b">Snapshots in S3</text>
+<rect class="gh" x="675" y="42" width="105" height="32" rx="5"/><text x="727" y="63" class="c m">rebuild with IaC</text>
+<rect class="gh" x="535" y="110" width="65" height="32" rx="5"/><text x="567" y="131" class="c m">App off</text><rect class="gh" x="608" y="110" width="65" height="32" rx="5"/><text x="640" y="131" class="c m">App off</text>
+<rect class="svc" x="685" y="110" width="95" height="32" rx="5"/><text x="732" y="131" class="c k b">DB replica</text>
+<rect class="ink" x="535" y="178" width="65" height="32" rx="5"/><text x="567" y="199" class="c inv b">App</text><rect class="gh" x="608" y="178" width="65" height="32" rx="5"/><text x="640" y="199" class="c m">scale up</text>
+<rect class="svc" x="685" y="178" width="95" height="32" rx="5"/><text x="732" y="199" class="c k b">DB replica</text>
+<rect class="ink" x="535" y="246" width="65" height="32" rx="5"/><text x="567" y="267" class="c inv b">App</text><rect class="ink" x="608" y="246" width="65" height="32" rx="5"/><text x="640" y="267" class="c inv b">App</text>
+<rect class="svc" x="685" y="246" width="95" height="32" rx="5"/><text x="732" y="267" class="c k b">DB (live)</text>
+</svg></div><figcaption><b>What's running in the second Region</b>Read down the right column: each strategy keeps more of the stack switched on in the recovery Region, which shortens recovery and raises cost. Backup and restore keeps only snapshots. Pilot light keeps just the database replicating, so the "pilot" is lit but servers are off. Warm standby runs a small working copy that scales up. Active-active serves real users from both Regions all the time, with Route 53 sending traffic to each.</figcaption></figure>
+<p><b>AWS Elastic Disaster Recovery</b> continuously replicates servers for fast recovery. <b>AWS Backup</b> centralizes backup plans, cross-account and cross-Region copies, and Vault Lock.</p>
+<h3>Migration tools</h3>
+<table class="stack"><thead><tr><th>Need</th><th>Tool</th></tr></thead><tbody>
+<tr><td>Discover on-premises servers and plan</td><td>Application Discovery Service, Migration Hub, Migration Evaluator</td></tr>
+<tr><td>Lift-and-shift servers</td><td>Application Migration Service (MGN)</td></tr>
+<tr><td>Move databases, little downtime</td><td>DMS with ongoing replication (CDC); Schema Conversion Tool for engine changes</td></tr>
+<tr><td>Online file transfer to S3/EFS/FSx</td><td>DataSync</td></tr>
+<tr><td>SFTP/FTPS into S3</td><td>Transfer Family</td></tr>
+<tr><td>Petabytes offline or no bandwidth</td><td>Snowball Edge (Snowmobile is retired)</td></tr>
+</tbody></table>
+<div class="tip"><b>Bandwidth sum to know</b>100 TB over a 1 Gbps link takes about 9–10 days at full speed. If the deadline is shorter or the link is shared, use Snowball Edge.</div>
+</section>
+
+<section class="ch" id="d1" data-g="Part II · Domains">
+<div class="hd"><h2>Domain 1: Design Secure Architectures (30%)</h2></div>
+<h3>1.1 Design secure access to AWS resources</h3>
+<ul><li>Least privilege IAM, roles over users, MFA, root user hygiene.</li><li>Multi-account strategy with Organizations, SCPs and Control Tower; federation with IAM Identity Center.</li><li>Cross-account roles, resource policies, STS.</li></ul>
+<h3>1.2 Design secure workloads and applications</h3>
+<ul><li>Tiered VPCs: public subnets for load balancers only, private subnets for app and data.</li><li>Security groups referencing each other; NACLs for deny rules.</li><li>Protect edges with WAF, Shield, CloudFront; detect with GuardDuty, Macie, Inspector.</li><li>Secrets in Secrets Manager; private connectivity with VPC endpoints, PrivateLink, VPN, Direct Connect.</li><li>Authenticate app users with Cognito.</li></ul>
+<h3>1.3 Determine appropriate data security controls</h3>
+<ul><li>Encryption at rest (KMS, SSE options) and in transit (TLS, ACM).</li><li>Key rotation, key policies, CloudHSM when compliance demands.</li><li>Backups, versioning, Object Lock, retention and lifecycle for compliance.</li><li>Data classification and access logging (CloudTrail, S3 server access logs, Config).</li></ul>
+</section>
+
+<section class="ch" id="d2" data-g="Part II · Domains">
+<div class="hd"><h2>Domain 2: Design Resilient Architectures (26%)</h2></div>
+<h3>2.1 Design scalable and loosely coupled architectures</h3>
+<ul><li>Decouple tiers with SQS, SNS, EventBridge; orchestrate with Step Functions.</li><li>Stateless compute: keep sessions in ElastiCache or DynamoDB, files in S3 or EFS.</li><li>Horizontal scaling with Auto Scaling, serverless (Lambda, Fargate, DynamoDB, Aurora Serverless).</li><li>API Gateway with throttling and caching; microservices on containers.</li><li>Caching layers: CloudFront, ElastiCache, DAX.</li></ul>
+<h3>2.2 Design highly available and/or fault-tolerant architectures</h3>
+<ul><li>Multi-AZ everything: ALB across AZs, ASG across AZs, RDS Multi-AZ, NAT gateway per AZ.</li><li>Multi-Region DR strategies matched to RPO/RTO; Route 53 health checks and failover.</li><li>Remove single points of failure; immutable infrastructure; automation with CloudFormation.</li><li>Quotas and throttling awareness; graceful degradation.</li></ul>
+</section>
+
+<section class="ch" id="d3" data-g="Part II · Domains">
+<div class="hd"><h2>Domain 3: Design High-Performing Architectures (24%)</h2></div>
+<h3>3.1 High-performing and scalable storage</h3><p>Match access pattern to S3, EBS type, EFS, FSx; use multipart upload, Transfer Acceleration, S3 prefixes for parallel throughput.</p>
+<h3>3.2 High-performing and elastic compute</h3><p>Right instance family, placement groups, Auto Scaling policies, Lambda memory sizing, containers versus serverless.</p>
+<h3>3.3 High-performing database solutions</h3><p>Read replicas, Aurora, caching with ElastiCache and DAX, DynamoDB key design, RDS Proxy for connection storms, purpose-built databases.</p>
+<h3>3.4 High-performing and scalable network architectures</h3><p>CloudFront, Global Accelerator, Direct Connect, enhanced networking (ENA), Elastic Fabric Adapter for HPC, Transit Gateway topology, load balancer choice.</p>
+<h3>3.5 High-performing data ingestion and transformation</h3><p>Kinesis, Firehose, Glue, Athena, EMR, Lake Formation; columnar formats (Parquet, ORC) and partitioning; DataSync and Snowball for bulk transfer.</p>
+</section>
+
+<section class="ch" id="d4" data-g="Part II · Domains">
+<div class="hd"><h2>Domain 4: Design Cost-Optimized Architectures (20%)</h2></div>
+<h3>4.1 Cost-optimized storage</h3><p>S3 lifecycle rules and Intelligent-Tiering, gp2 → gp3, delete unattached EBS volumes and old snapshots, EFS IA, compress and use columnar formats.</p>
+<h3>4.2 Cost-optimized compute</h3><p>Right-size with Compute Optimizer, Savings Plans for steady load, Spot for interruptible work, Graviton, serverless for spiky or idle workloads, stop non-production at night with Instance Scheduler.</p>
+<h3>4.3 Cost-optimized database</h3><p>Aurora Serverless v2 or DynamoDB on-demand for variable load, reserved DB instances for steady load, caching to cut read capacity, snapshots to S3 for archive.</p>
+<h3>4.4 Cost-optimized network</h3><p>Data transfer in is free; out to the internet costs most; cross-AZ traffic costs; same-AZ private IP is free. Use gateway endpoints instead of NAT for S3/DynamoDB, CloudFront to cut origin egress, and keep chatty tiers in one AZ when availability allows.</p>
+<p>Cost tools: Cost Explorer (analyze and forecast), Budgets (alerts), Cost and Usage Report (most detail), cost allocation tags, Pricing Calculator, Trusted Advisor.</p>
+</section>
+
+<style>
+.sig{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:14px 0}
+.sig div{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}.sig b{display:block;color:var(--mut);font-weight:500;font-size:14px}.sig span{font-weight:700}
+</style>
+<section class="ch" id="diagrams" data-g="Part III · Cheat sheets">
+<div class="hd"><h2>Architecture diagrams</h2></div>
+<p>Every diagram in the guide, in study order. Green moving lines are request or data flow; pink dashed lines are outbound, backup or failover paths.</p>
+<div class="dgl">
+<a href="#fig-global">Regions, AZs and edge<span>How AWS infrastructure is laid out</span></a>
+<a href="#fig-vpc">Three-tier VPC across two AZs<span>Subnets, IGW, NAT, ALB, ASG, RDS</span></a>
+<a href="#fig-hybrid">Hybrid connectivity<span>VPN, Direct Connect, Transit Gateway</span></a>
+<a href="#fig-endpoints">VPC endpoints<span>Gateway vs interface (PrivateLink)</span></a>
+<a href="#fig-alb">Inside a load balancer<span>Listener, rules, target groups, health checks</span></a>
+<a href="#fig-edge">Global delivery<span>Route 53, CloudFront, Global Accelerator</span></a>
+<a href="#fig-db">Database replication<span>Multi-AZ, read replicas, Aurora</span></a>
+<a href="#fig-decouple">Decoupling and streaming<span>SNS fan-out, SQS, DLQ, Kinesis pipeline</span></a>
+<a href="#fig-dr">Disaster recovery strategies<span>Backup, pilot light, warm standby, active-active</span></a>
+</div>
+</section>
+
+<section class="ch" id="signals" data-g="Part III · Cheat sheets">
+<div class="hd"><h2>Keyword → answer decoder</h2></div>
+<p>Phrases that point strongly at one answer. Learn them as pairs.</p>
+<div class="sig" id="sig"></div>
+</section>
+
+<section class="ch" id="outscope" data-g="Part III · Cheat sheets">
+<div class="hd"><h2>Out of scope and lower priority</h2></div>
+<p>The exam guide lists services that aren't tested, such as game development, robotics, blockchain and most media services. Don't spend time on deep configuration, CLI syntax, code, or exact pricing. Knowing what each in-scope service is for, its limits, and how it compares to its neighbors matters far more than its console settings.</p>
+</section>
+
+<style>
+.qz{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0}
+.qz .meta{font-size:13px;color:var(--mut);margin-bottom:6px}
+.qz p.qt{font-weight:500;margin:0 0 10px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:16px;background:var(--card);color:var(--ink);border:1.5px solid transparent;border-radius:8px;padding:10px 12px;margin:6px 0;cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--line)}.opt:focus-visible{outline:2px solid var(--em)}
+.opt b{flex:none;width:1.4em}
+.opt.sel{border-color:var(--ink)}.opt.right{background:color-mix(in srgb,var(--em) 22%,var(--bg));border-color:var(--em)}.opt.wrong{background:var(--pk);border-color:#c03a5a}
+.exp{display:none;margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--card)}.qz.done .exp{display:block}
+.qbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:64px;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+.btn{font:inherit;font-size:15px;font-weight:700;padding:10px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px}.btn.alt{background:transparent;color:var(--ink)}
+.chk{font:inherit;font-size:15px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--em);background:transparent;color:var(--emd);cursor:pointer;min-height:44px;font-weight:700}
+#score{font-weight:800}
+select{font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+</style>
+<section class="ch" id="practice" data-g="Part IV · Practice">
+<div class="hd"><h2>Practice test</h2></div>
+<p>Scenario questions in the exam's style, mixed across all four domains. Pick an answer to see the explanation. Multiple-response questions say how many to choose; press Check after selecting.</p>
+<div class="qbar"><span id="score">0 / 0 answered</span><select id="qf" aria-label="Filter questions by domain"><option value="">All domains</option><option value="1">Domain 1 · Secure</option><option value="2">Domain 2 · Resilient</option><option value="3">Domain 3 · Performance</option><option value="4">Domain 4 · Cost</option></select><button class="btn alt" id="shuf">Shuffle</button><button class="btn alt" id="reset">Reset</button></div>
+<div id="quiz"></div>
+</section>
+
+<section class="ch" id="plan" data-g="Part IV · Practice">
+<div class="hd"><h2>Six-week preparation plan</h2></div>
+<table class="stack"><thead><tr><th>Week</th><th>Focus</th><th>Hands-on</th></tr></thead><tbody>
+<tr><td>1</td><td>Chapters 1–3: global infrastructure, IAM, VPC</td><td>Build a 2-AZ VPC with public and private subnets, NAT gateway, S3 gateway endpoint</td></tr>
+<tr><td>2</td><td>Chapters 4–6: EC2, scaling, serverless, storage</td><td>ALB + Auto Scaling group; a Lambda triggered by S3 uploads; lifecycle rule</td></tr>
+<tr><td>3</td><td>Chapters 7–9: databases, decoupling, edge</td><td>RDS Multi-AZ with a read replica; SNS → two SQS queues; CloudFront with OAC on S3</td></tr>
+<tr><td>4</td><td>Chapters 10–13: security services, ops, analytics, DR</td><td>KMS key on S3 and EBS; Athena over CloudTrail logs; AWS Backup cross-Region copy</td></tr>
+<tr><td>5</td><td>Domain notes and decoder; this practice test until 90%+</td><td>Re-read every missed explanation</td></tr>
+<tr><td>6</td><td>Two timed full-length practice exams; weak areas only</td><td>Official AWS Skill Builder practice question set</td></tr>
+</tbody></table>
+<div class="tip"><b>On exam day</b>You have 2 minutes per question. Flag anything that takes longer than about 90 seconds and come back. Answer every question, since unanswered ones are wrong and guessing has no penalty.</div>
+</section>
+
+<section class="ch" id="docs" data-g="Part IV · Practice">
+<div class="hd"><h2>Official resources</h2></div>
+<table class="stack"><thead><tr><th>Resource</th><th>Why</th></tr></thead><tbody>
+<tr><td><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html">SAA-C03 exam guide</a></td><td>Domains, task statements, in-scope service list</td></tr>
+<tr><td><a href="https://aws.amazon.com/certification/certified-solutions-architect-associate/">Certification page</a></td><td>Registration, price, scheduling</td></tr>
+<tr><td><a href="https://aws.amazon.com/architecture/well-architected/">Well-Architected Framework</a></td><td>The pillars questions are built on</td></tr>
+<tr><td><a href="https://skillbuilder.aws/">AWS Skill Builder</a></td><td>Official practice question set and exam prep course</td></tr>
+<tr><td><a href="https://aws.amazon.com/faqs/">AWS FAQs</a></td><td>S3, EC2, VPC, RDS FAQs answer many exam-style details</td></tr>
+</tbody></table>
+</section>
+
+</main>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem('saa-guide')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('saa-guide',JSON.stringify(store))}catch(e){}};
+store.done=store.done||{};
+
+/* decoder */
+const SIG=[["Least operational overhead","Managed or serverless service"],["Share files across Linux instances","EFS"],["Windows file share with AD","FSx for Windows File Server"],["HPC parallel file system","FSx for Lustre"],["Unknown access pattern on S3","S3 Intelligent-Tiering"],["Archive, retrieve in 12–48 h","S3 Glacier Deep Archive"],["Private S3 access, no NAT cost","S3 gateway endpoint"],["Only CloudFront may read the bucket","Origin Access Control"],["Temporary access to one object","S3 presigned URL"],["WORM / can't delete for N years","S3 Object Lock (compliance)"],["Decouple tiers / absorb spikes","SQS"],["Strict ordering, no duplicates","SQS FIFO"],["One event, many consumers","SNS fan-out to SQS"],["Real-time stream, replay","Kinesis Data Streams"],["Stream to S3/Redshift, no code","Amazon Data Firehose"],["Static IPs, TCP/UDP global","Global Accelerator"],["Path-based routing","Application Load Balancer"],["Extreme TCP throughput, static IP","Network Load Balancer"],["Third-party firewall appliances","Gateway Load Balancer"],["Many VPCs + on-prem hub","Transit Gateway"],["Consistent private bandwidth","Direct Connect"],["Quick encrypted link to on-prem","Site-to-Site VPN"],["Rotate DB credentials","Secrets Manager"],["SQL injection, XSS, rate limit","AWS WAF"],["Large-scale DDoS with support","Shield Advanced"],["Find PII in S3","Macie"],["Threat detection from logs","GuardDuty"],["Who changed this resource config?","AWS Config"],["Who made this API call?","CloudTrail"],["Restrict accounts in an org","Service control policy"],["Read-heavy relational DB","Read replicas or ElastiCache"],["Automatic DB failover","RDS Multi-AZ"],["Microsecond DynamoDB reads","DAX"],["Multi-Region active-active NoSQL","DynamoDB global tables"],["Too many DB connections from Lambda","RDS Proxy"],["SQL on files in S3, serverless","Athena"],["Interruptible batch, cheapest","Spot Instances"],["Steady usage, any family or Fargate","Compute Savings Plans"],["BYOL per-socket licensing","Dedicated Hosts"],["Migrate DB with minimal downtime","DMS with CDC"],["Petabytes, limited bandwidth","Snowball Edge"],["Shell into private instances, no SSH","Session Manager"]];
+$('#sig').innerHTML=SIG.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('');
+
+/* questions: d=domain, a=array of correct indexes */
+const Q=[
+{d:1,q:"An application on EC2 must read objects from an S3 bucket in the same account. What is the most secure way to grant access?",o:["Store an IAM user's access keys in the application config file","Attach an IAM role with an S3 read policy to the instance through an instance profile","Make the bucket public and restrict by the instance's public IP","Embed the root user's keys in environment variables"],a:[1],x:"Roles deliver temporary, automatically rotated credentials through the instance metadata service. Long-lived keys on instances and public buckets are both anti-patterns."},
+{d:1,q:"A company with 40 AWS accounts must prevent anyone, including account administrators, from disabling CloudTrail. What should it use?",o:["An IAM policy attached to every admin group","A service control policy in AWS Organizations that denies cloudtrail:StopLogging and DeleteTrail","AWS Config rule with notifications","A permissions boundary on each user"],a:[1],x:"SCPs cap permissions for every principal in member accounts, including administrators and root. Config only detects; IAM policies can be changed by admins."},
+{d:1,q:"Instances in private subnets need to download objects from S3. Security forbids traffic over the internet, and NAT gateway data charges are high. What should a solutions architect do?",o:["Create an S3 gateway VPC endpoint and add it to the private route tables","Move the instances to a public subnet","Use a NAT instance instead of a NAT gateway","Enable S3 Transfer Acceleration"],a:[0],x:"Gateway endpoints for S3 are free, keep traffic on the AWS network, and remove the NAT gateway processing charge."},
+{d:1,q:"Static website content is in a private S3 bucket and served through CloudFront. Users must not be able to bypass CloudFront to reach S3 directly. What is the solution?",o:["Enable S3 static website hosting with public read","Configure Origin Access Control and a bucket policy allowing only the CloudFront distribution","Use signed URLs on the S3 bucket","Apply a NACL that blocks all IPs except CloudFront's"],a:[1],x:"OAC lets CloudFront sign requests to S3; the bucket policy allows only that distribution, so the bucket stays private."},
+{d:1,q:"A company must store database credentials securely and rotate them automatically every 30 days with the least effort. Which service fits?",o:["SSM Parameter Store SecureString","AWS Secrets Manager","KMS customer managed key","S3 with SSE-KMS"],a:[1],x:"Secrets Manager has built-in rotation for RDS, Aurora, Redshift and DocumentDB. Parameter Store has no native rotation."},
+{d:1,q:"Auditors require a record of every use of the encryption keys protecting S3 data, and the company wants to control key rotation. Which encryption option should be used?",o:["SSE-S3","SSE-KMS with a customer managed key","SSE-C","No encryption; enable S3 access logs"],a:[1],x:"KMS key usage is logged in CloudTrail and customer managed keys let you control rotation and key policies."},
+{d:1,q:"A web app behind an ALB is receiving SQL injection attempts and bursts of requests from a few IPs. Which TWO actions address this? (Choose two.)",o:["Attach AWS WAF with managed SQL injection rules","Add a WAF rate-based rule","Enable GuardDuty","Move the ALB into a private subnet","Use Amazon Inspector"],a:[0,1],x:"WAF inspects layer-7 requests, blocking SQLi with managed rules and throttling abusive IPs with rate-based rules. GuardDuty and Inspector detect; they don't block requests."},
+{d:2,q:"An order-processing app loses orders when the processing tier is overwhelmed during flash sales. How should it be redesigned?",o:["Scale the web tier vertically","Place an SQS queue between the web and processing tiers and scale processors on queue depth","Use larger RDS instances","Add a second ALB"],a:[1],x:"SQS buffers requests durably so none are lost, and Auto Scaling on ApproximateNumberOfMessagesVisible per instance lets processing catch up."},
+{d:2,q:"A web application stores user sessions in instance memory. Users are logged out when Auto Scaling terminates instances. What is the best fix?",o:["Enable sticky sessions on the ALB","Store sessions in ElastiCache or DynamoDB","Disable scale-in","Use larger instances"],a:[1],x:"Externalizing state makes instances stateless so any instance can serve any user. Sticky sessions still lose state when an instance terminates."},
+{d:2,q:"A MySQL database on RDS must survive the loss of an Availability Zone with automatic failover and no data loss. What should be configured?",o:["A read replica in another AZ","RDS Multi-AZ deployment","Daily automated snapshots","A larger instance class"],a:[1],x:"Multi-AZ uses synchronous replication and automatic DNS failover. Read replicas are asynchronous and need manual promotion."},
+{d:2,q:"A company needs DR in a second Region with RPO of seconds and RTO under 1 minute for a relational database. Which option is best?",o:["Cross-Region snapshot copies every hour","Aurora Global Database","RDS Multi-AZ","DMS full load nightly"],a:[1],x:"Aurora Global Database replicates with typically under one second of lag and can promote a secondary Region in about a minute."},
+{d:2,q:"One uploaded image must trigger three independent processes (thumbnail, metadata, moderation) that each retry on their own. What architecture fits?",o:["S3 event → SNS topic → three SQS queues, each with its own consumer","S3 event → one SQS queue polled by all three services","Three cron jobs scanning the bucket","S3 event → one Lambda calling the three services in sequence"],a:[0],x:"SNS-to-SQS fan-out delivers every message to each queue so each consumer processes and retries independently."},
+{d:2,q:"A stateless web tier must stay available if an AZ fails. Which TWO steps are needed? (Choose two.)",o:["Deploy the Auto Scaling group across at least two AZs","Use an ALB with subnets in those AZs","Use a cluster placement group","Use one large instance with EBS io2","Put a NAT gateway in only one AZ"],a:[0,1],x:"Spreading instances and the load balancer across AZs removes the single-AZ failure point. A cluster placement group sits in one AZ."},
+{d:3,q:"An HPC workload needs the lowest network latency and highest throughput between nodes. Which placement strategy should be used?",o:["Spread placement group","Cluster placement group","Partition placement group","Instances in different Regions"],a:[1],x:"Cluster placement groups pack instances close together in one AZ for low-latency, high-bandwidth networking."},
+{d:3,q:"A read-heavy relational application shows high CPU on the RDS instance from repeated identical queries. What reduces load most effectively?",o:["Add ElastiCache in front of the database","Enable Multi-AZ","Switch to magnetic storage","Increase the backup retention"],a:[0],x:"Caching repeated reads in ElastiCache removes them from the database. Multi-AZ standby (classic) doesn't serve reads."},
+{d:3,q:"Thousands of IoT devices send data that must be processed in real time by two different applications, with the ability to replay the last 24 hours. Which service?",o:["SQS Standard","Kinesis Data Streams","SNS","S3 with event notifications"],a:[1],x:"Kinesis Data Streams supports multiple consumers reading the same ordered records and retains data for replay."},
+{d:3,q:"A global multiplayer game uses UDP and needs fixed IP addresses that customers can allow-list, plus fast failover between Regions. What should be used?",o:["CloudFront","AWS Global Accelerator","Route 53 latency routing","An ALB per Region"],a:[1],x:"Global Accelerator provides two static anycast IPs, supports UDP and shifts traffic between Regions within seconds."},
+{d:3,q:"Many Linux EC2 instances in several AZs need concurrent read/write access to the same file system. Which storage?",o:["EBS gp3 with Multi-Attach","Amazon EFS","Instance store","S3 Glacier"],a:[1],x:"EFS is a managed NFS file system accessible from many instances across AZs. EBS Multi-Attach is limited to io1/io2 in one AZ."},
+{d:3,q:"Analysts want to run ad hoc SQL on terabytes of log files in S3 without managing servers, at the lowest cost per query. What should they do?",o:["Load data into Redshift","Use Athena on data converted to partitioned Parquet","Run an EMR cluster 24/7","Export to RDS"],a:[1],x:"Athena is serverless and charges per data scanned; columnar Parquet with partitions scans far less data."},
+{d:3,q:"A Lambda function that queries RDS fails during traffic spikes with 'too many connections'. What is the best fix?",o:["Increase the RDS instance size","Put RDS Proxy between Lambda and the database","Set reserved concurrency to 1","Move the database to DynamoDB"],a:[1],x:"RDS Proxy pools and reuses connections across many invocations, protecting the database without rewriting the app."},
+{d:4,q:"Logs in S3 are read heavily for 30 days, occasionally for 90 days, and must be kept for 7 years for compliance. What is the most cost-effective approach?",o:["Keep everything in S3 Standard","Lifecycle: Standard → Standard-IA at 30 days → Glacier Deep Archive at 90 days, expire at 7 years","Use One Zone-IA from day one","Move everything to EBS sc1"],a:[1],x:"Lifecycle rules move objects to cheaper tiers as access drops; Deep Archive is the cheapest for long-term retention."},
+{d:4,q:"A nightly batch job can be interrupted and restarted and runs for 3 hours. What is the cheapest compute option?",o:["On-Demand Instances","Spot Instances","Dedicated Hosts","Reserved Instances for 3 years"],a:[1],x:"Spot offers up to 90% savings and suits fault-tolerant, interruptible work. A commitment wouldn't pay off for 3 hours a night."},
+{d:4,q:"A company runs steady workloads on EC2 that will move partly to Fargate and Lambda over the next year. Which purchase option maximizes savings while keeping flexibility?",o:["Standard Reserved Instances","Compute Savings Plans","Spot Instances","On-Demand Capacity Reservations"],a:[1],x:"Compute Savings Plans apply across EC2 families, Regions, Fargate and Lambda."},
+{d:4,q:"A relational database for an internal tool is idle most of the day with unpredictable short spikes. What minimizes cost with least management?",o:["RDS on a large provisioned instance","Aurora Serverless v2","Self-managed MySQL on EC2","Redshift"],a:[1],x:"Aurora Serverless v2 scales capacity up and down automatically so you pay for what you use."},
+{d:4,q:"A company's bill shows high NAT gateway data processing charges from private instances pulling large files from S3 and writing to DynamoDB. Which change cuts cost most?",o:["Add more NAT gateways","Create gateway endpoints for S3 and DynamoDB","Use a Site-to-Site VPN","Enable S3 Transfer Acceleration"],a:[1],x:"Gateway endpoints are free and route S3 and DynamoDB traffic without passing through the NAT gateway."},
+{d:4,q:"Which TWO actions reduce EBS cost without affecting performance for general workloads? (Choose two.)",o:["Migrate gp2 volumes to gp3","Delete unattached volumes and old snapshots","Switch all volumes to io2","Increase volume size to raise IOPS","Enable Multi-Attach"],a:[0,1],x:"gp3 is about 20% cheaper than gp2 with baseline 3,000 IOPS regardless of size; unattached volumes and stale snapshots cost money for nothing."}
+];
+let order=Q.map((_,i)=>i);store.ans=store.ans||{};
+const DN=['','Secure','Resilient','Performance','Cost'];
+function renderQ(){
+  const f=$('#qf').value;
+  $('#quiz').innerHTML=order.filter(i=>!f||Q[i].d==f).map((i,n)=>{const q=Q[i],multi=q.a.length>1;
+    return `<div class="qz" data-i="${i}"><div class="meta">Question ${n+1} · Domain ${q.d} · ${DN[q.d]}${multi?' · choose '+q.a.length:''}</div><p class="qt">${esc(q.q)}</p>${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><b>${'ABCDE'[j]}</b><span>${esc(o)}</span></button>`).join('')}${multi?'<button class="chk">Check answer</button>':''}<div class="exp"></div></div>`}).join('');
+  $$('.qz').forEach(el=>{const s=store.ans[el.dataset.i];if(s)reveal(el,s)});score();
+}
+function reveal(el,sel){const q=Q[el.dataset.i];el.classList.add('done');
+  el.querySelectorAll('.opt').forEach(b=>{const j=+b.dataset.j;b.disabled=true;if(q.a.includes(j))b.classList.add('right');else if(sel.includes(j))b.classList.add('wrong')});
+  const ok=sel.length===q.a.length&&sel.every(j=>q.a.includes(j));
+  const c=el.querySelector('.chk');if(c)c.remove();
+  el.querySelector('.exp').innerHTML=`<b>${ok?'Correct.':'Not quite. Answer: '+q.a.map(j=>'ABCDE'[j]).join(', ')+'.'}</b> ${esc(q.x)}`;}
+function score(){const k=Object.keys(store.ans);let r=0;k.forEach(i=>{const q=Q[i],s=store.ans[i];if(s.length===q.a.length&&s.every(j=>q.a.includes(j)))r++});$('#score').textContent=`${r} correct of ${k.length} answered · ${Q.length} total`}
+$('#quiz').addEventListener('click',e=>{const el=e.target.closest('.qz');if(!el||el.classList.contains('done'))return;const q=Q[el.dataset.i];
+  const b=e.target.closest('.opt');
+  if(b){if(q.a.length===1){store.ans[el.dataset.i]=[+b.dataset.j];reveal(el,[+b.dataset.j]);save();score()}else b.classList.toggle('sel');return}
+  if(e.target.closest('.chk')){const sel=[...el.querySelectorAll('.opt.sel')].map(x=>+x.dataset.j);if(!sel.length)return;store.ans[el.dataset.i]=sel;reveal(el,sel);save();score()}});
+$('#qf').addEventListener('change',renderQ);
+$('#shuf').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}renderQ()});
+$('#reset').addEventListener('click',()=>{store.ans={};save();renderQ()});
+renderQ();
+
+/* TOC, anchors, done checkboxes */
+const secs=$$('section.ch');let html='',g='';
+secs.forEach(s=>{const h=s.querySelector('h2'),t=h.textContent;
+  if(s.dataset.g!==g){if(g)html+='</ol></li>';g=s.dataset.g;html+=`<li><span class="grp">${esc(g)}</span><ol>`}
+  html+=`<li><a href="#${s.id}" data-id="${s.id}">${esc(t)}</a></li>`;
+  const hd=s.querySelector('.hd');hd.insertAdjacentHTML('beforeend',`<a class="anc" href="#${s.id}" aria-label="Link to this section">#</a><label class="done"><input type="checkbox" data-id="${s.id}"${store.done[s.id]?' checked':''}> Studied</label>`)});
+$('#tocl').innerHTML=html+'</ol></li>';
+$('#mrow').innerHTML=secs.map(s=>`<a href="#${s.id}">${esc(s.querySelector('h2').textContent.replace(/ \(\d+%\)/,''))}</a>`).join('');
+function prog(){const n=secs.filter(s=>store.done[s.id]).length;$('#ptxt').textContent=`${n} of ${secs.length} sections studied`;$('#pbar').style.width=(n/secs.length*100)+'%';$$('#tocl a').forEach(a=>a.classList.toggle('ok',!!store.done[a.dataset.id]))}
+document.addEventListener('change',e=>{if(e.target.matches('.done input')){store.done[e.target.dataset.id]=e.target.checked;save();prog()}});prog();
+let spyT=0;function spy(){spyT=0;let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=120)cur=s;else break}if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1];const links=$$('#tocl a');links.forEach(a=>a.classList.toggle('on',a.dataset.id===cur.id));const on=$('#tocl a.on'),t=$('#toc');if(on&&t){const r=on.getBoundingClientRect(),tr=t.getBoundingClientRect();if(r.top<tr.top+40||r.bottom>tr.bottom-20)t.scrollTop+=r.top-tr.top-tr.height/3}}
+addEventListener('scroll',()=>{if(!spyT)spyT=requestAnimationFrame(spy)},{passive:true});spy();
+
+/* search */
+const idx=[];secs.forEach(s=>{const t=s.querySelector('h2').textContent;s.querySelectorAll('h3,p,li,tr,.sig div').forEach(n=>{const tx=n.textContent.replace(/\s+/g,' ').trim();if(tx)idx.push({id:s.id,t,tx})})});
+Q.forEach((q,i)=>idx.push({id:'practice',t:'Practice test',tx:q.q}));
+const sr=$('#sres'),qi=$('#q');
+qi.addEventListener('input',()=>{const v=qi.value.trim().toLowerCase();if(v.length<2){sr.style.display='none';return}
+  const words=v.split(/\s+/);const hits=idx.filter(r=>words.every(w=>r.tx.toLowerCase().includes(w))).slice(0,12);
+  sr.innerHTML=hits.length?hits.map(h=>{const i=h.tx.toLowerCase().indexOf(words[0]),st=Math.max(0,i-40);let sn=esc((st?'…':'')+h.tx.slice(st,st+140));words.forEach(w=>{sn=sn.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return `<a href="#${h.id}">${esc(h.t)}<small>${sn}</small></a>`}).join(''):'<a>No matches</a>';sr.style.display='block'});
+sr.addEventListener('click',()=>{sr.style.display='none'});
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))sr.style.display='none'});
+qi.addEventListener('keydown',e=>{if(e.key==='Escape'){qi.value='';sr.style.display='none'}if(e.key==='Enter'){const a=sr.querySelector('a[href]');if(a){location.hash=a.getAttribute('href');sr.style.display='none'}}});
+}
+</script>
+</body>
+</html>
